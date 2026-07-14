@@ -1,0 +1,899 @@
+\documentclass[a4paper,oneside,12pt]{report}
+% Package yang diperlukan
+\usepackage{graphicx}      % Untuk memasukkan gambar
+\usepackage{titling}       % Untuk kustomisasi halaman judul
+\usepackage{geometry}      % Untuk mengatur margin halaman
+\usepackage{listings}      % Untuk menampilkan blok kode
+\usepackage{xcolor}        % Untuk menggunakan warna
+\usepackage{float}         % Untuk kontrol penempatan float (seperti gambar)
+\usepackage{hyperref}      % Untuk membuat hyperlink (URL, referensi)
+\usepackage{indentfirst}   % Untuk memberi indentasi pada paragraf pertama setiap seksi
+\usepackage{url}           % Untuk format URL
+\usepackage{fancyhdr}      % Untuk kustomisasi header dan footer
+\usepackage{tocloft}       % Untuk kustomisasi Daftar Isi
+\usepackage{bookmark}      % Untuk manajemen bookmark PDF yang lebih baik
+\usepackage{mathptmx}      % Menggunakan font Times New Roman
+
+%======================================================================
+% PENGATURAN GEOMETRI HALAMAN
+%======================================================================
+\geometry{left=3cm, right=2.5cm, top=2cm, bottom=2.5cm}
+\sloppy
+
+% Package tambahan untuk tabel
+\usepackage{array}
+
+%======================================================================
+% PENGATURAN WARNA UNTUK BLOK KODE
+%======================================================================
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{darkblue}{rgb}{0,0,0.6}
+
+%======================================================================
+% PENGATURAN BLOK KODE (LISTINGS)
+%======================================================================
+\lstdefinestyle{commonstyle}{
+    backgroundcolor=\color{backcolour}, 
+    breakatwhitespace=false, 
+    breaklines=true, 
+    captionpos=b, 
+    keepspaces=true,
+    numbers=left, 
+    numbersep=5pt, 
+    showspaces=false, 
+    showstringspaces=false,
+    showtabs=false, 
+    tabsize=2, 
+    frame=single,
+    basicstyle=\ttfamily\footnotesize,
+    numberstyle=\tiny\color{codegray},
+    columns=flexible,
+    postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+    breakindent=0pt,
+    breakautoindent=false
+}
+
+\lstdefinestyle{htmlstyle}{
+    style=commonstyle,
+    language=HTML,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codepurple},
+    stringstyle=\color{codegreen},
+    basicstyle=\ttfamily\scriptsize
+}
+
+\lstdefinestyle{cssstyle}{
+    style=commonstyle,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{darkblue},
+    stringstyle=\color{codepurple},
+    emph={color, background, font, margin, padding, border, display, position, width, height},
+    emphstyle=\color{darkblue},
+    basicstyle=\ttfamily\scriptsize
+}
+
+\lstdefinestyle{pythonstyle}{
+    style=commonstyle,
+    language=Python,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{darkblue},
+    stringstyle=\color{codepurple},
+    emph={import,from,class,def,for,while,if,else,elif,try,except,finally},
+    emphstyle=\color{darkblue}
+}
+
+\lstdefinestyle{sqlstyle}{
+    style=commonstyle,
+    language=SQL,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{darkblue},
+    stringstyle=\color{codepurple},
+    emph={SELECT,FROM,WHERE,INSERT,UPDATE,DELETE,CREATE,DROP},
+    emphstyle=\color{darkblue}
+}
+
+\lstdefinestyle{javascriptstyle}{
+    style=commonstyle,
+    language=JavaScript,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{darkblue},
+    stringstyle=\color{codepurple},
+    emph={function,var,let,const,return,if,for,while,do,else,switch,case},
+    emphstyle=\color{darkblue}
+}
+
+\lstdefinestyle{terminalstyle}{
+    style=commonstyle,
+    basicstyle=\ttfamily\small,
+    language={},
+    columns=fixed,
+    breaklines=false
+}
+
+%======================================================================
+% PENGATURAN LAIN-LAIN
+%======================================================================
+\newcommand{\customfbox}[1]{%
+  \setlength{\fboxsep}{0pt}%
+  \setlength{\fboxrule}{0.5pt}%
+  \fcolorbox{black}{white}{#1}%
+}
+
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\hypersetup{
+    colorlinks=true, 
+    linkcolor=black, 
+    filecolor=black, 
+    urlcolor=black,
+    citecolor=black,
+    pdftitle={Proposal Pengembangan Aplikasi Somnia}, 
+    pdfpagemode=FullScreen, 
+    breaklinks=true
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+%======================================================================
+% PENGATURAN STRUKTUR BAB DAN DAFTAR ISI
+%======================================================================
+\renewcommand{\contentsname}{Daftar Isi}
+\renewcommand{\listfigurename}{Daftar Gambar}
+\renewcommand{\bibname}{Daftar Pustaka}
+
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\chaptername}{BAB}
+
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% Format chapter title centered
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{14}{16}\selectfont\bfseries\centering}
+  {\chaptername\ \thechapter}
+  {1em}
+  {}
+
+\titleformat{\section}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesection}
+  {1em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+\titleformat{name=\subsubsection,numberless}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {}
+  {0em}
+  {}
+
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftchapdotsep}}
+\setlength{\cftchapindent}{0em}
+\setlength{\cftsecindent}{2em}
+\setlength{\cftsubsecindent}{4em}
+\setlength{\cftchapnumwidth}{4em}
+\setlength{\cftsecnumwidth}{2.5em}
+\setlength{\cftsubsecnumwidth}{3.2em}
+\renewcommand{\cftchappresnum}{BAB }
+\renewcommand{\cftchapaftersnum}{}
+\setlength{\cftbeforechapskip}{0.5em}
+
+\newcommand{\tocboldsection}[1]{%
+  #1
+}
+
+%======================================================================
+% AWAL DOKUMEN
+%======================================================================
+\begin{document}
+
+% Halaman Judul
+\newgeometry{left=3cm, right=2.5cm, top=2cm, bottom=2cm}
+\begin{titlingpage}
+\begin{center}
+\vspace*{1cm}
+{\large \textbf{NATIONAL IT COMPETITION 2026}} \\[0.5cm]
+{\large \textbf{\MakeUppercase{Proposal Pengembangan}}} \\[0.5cm]
+    {\fontsize{15}{18}\selectfont \textbf{Somnia: Sistem Cerdas Analisis Mimpi sebagai Upaya Pendukung Kesejahteraan Mental Pengguna melalui Peningkatan \textit{Self-Awareness}}} \\[3cm]
+
+\includegraphics[height=7cm]{logo.png} \\[2.5cm]
+
+{\normalsize \textbf{Disusun oleh:}} \\[0.5cm]
+\begin{tabular}{ll}
+    \textbf{Kelompok} & : lah kita mah keren \\
+  \textbf{Anggota Kelompok} & : Januarsyah Akbar \\
+                            & : Muhammad Abel Abhinaya Riananto \\
+                            & : Naila Zidna Ilma \\
+  % \textbf{Dosen Pembimbing} & : Dr.\,Eng.\ Ir.\ Ganjar Alfian, S.T., M.Eng.
+\end{tabular} \\[1.5cm]
+
+{\normalsize \textbf{YOGYAKARTA}} \\[0.2cm]
+{\normalsize \textbf{2026}}
+\end{center}
+\end{titlingpage}
+\restoregeometry
+
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+\thispagestyle{empty}
+
+\clearpage
+\setcounter{page}{2}
+\addcontentsline{toc}{chapter}{Daftar Isi}
+\tableofcontents
+\clearpage
+
+\addcontentsline{toc}{chapter}{Daftar Gambar}
+\listoffigures
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ==================================================================
+% BAB 1 - PENDAHULUAN
+% ==================================================================
+\chapter[\tocboldsection{Pendahuluan}]{Pendahuluan}
+
+\section{Latar Belakang}
+
+Kesejahteraan psikologis (\textit{psychological well-being}) merupakan salah satu aspek penting yang mendukung kualitas hidup individu. Seseorang dengan \textit{psychological well-being} yang baik tidak hanya mampu menjalani kehidupan secara produktif, tetapi juga mampu menerima dirinya, membangun hubungan yang positif, mengembangkan potensi, serta menghadapi berbagai tantangan kehidupan secara adaptif \cite{ryff_1989}. Salah satu faktor yang berperan dalam mendukung \textit{psychological well-being} adalah \textit{self-awareness} atau kesadaran diri, yaitu kemampuan individu untuk mengenali pikiran, emosi, nilai, dan perilakunya sendiri sehingga mampu memahami bagaimana aspek-aspek tersebut memengaruhi tindakan maupun keputusan yang diambil \cite{sutton_2016}. Individu yang memiliki \textit{self-awareness} yang baik cenderung lebih mampu mengelola emosi, mengambil keputusan secara objektif, serta mengembangkan dirinya secara berkelanjutan.
+
+\textit{Self-awareness} berkembang melalui proses \textit{self-reflection}, yaitu proses mengevaluasi pengalaman, pikiran, maupun emosi untuk memperoleh pemahaman yang lebih mendalam mengenai diri sendiri. Melalui \textit{self-reflection}, individu dapat mengenali pola perilaku, memahami penyebab munculnya emosi tertentu, serta menjadikan pengalaman sebagai pembelajaran untuk pengembangan diri. \textit{Journaling} merupakan salah satu metode yang banyak digunakan untuk mendukung proses refleksi, yaitu kegiatan mendokumentasikan pengalaman secara tertulis. Praktik \textit{journaling} membantu individu mengorganisasi pikiran, mengekspresikan emosi, serta meningkatkan kemampuan introspeksi melalui pencatatan yang dilakukan secara konsisten. Selain berfungsi sebagai media dokumentasi, \textit{journaling} juga menjadi sarana refleksi yang membantu individu memahami pengalaman yang dialami secara lebih terstruktur \cite{fip_unesa_2025}.
+
+Salah satu bentuk \textit{journaling} yang memiliki potensi sebagai media refleksi diri adalah \textit{dream journaling}, yaitu kegiatan mencatat pengalaman mimpi setelah bangun tidur. Berbeda dengan jurnal harian yang berfokus pada pengalaman saat sadar, \textit{dream journaling} memanfaatkan pengalaman mimpi sebagai bahan refleksi. Berbagai penelitian menunjukkan bahwa mimpi bukan sekadar fenomena acak selama tidur, melainkan sering kali berkaitan dengan pengalaman kehidupan sehari-hari (\textit{waking life}), perhatian, kondisi emosional, maupun kebutuhan psikologis individu. Berdasarkan \textit{Continuity Hypothesis}, isi mimpi cenderung menginkorporasi pengalaman, aktivitas, dan perhatian yang dialami seseorang ketika terjaga sehingga mimpi dapat dipandang sebagai kelanjutan dari pengalaman sehari-hari \cite{eichenlaub_2018}. Penelitian lain juga menunjukkan bahwa pengalaman yang berkaitan dengan kebutuhan psikologis memiliki hubungan dengan kemunculan mimpi sehari-hari maupun mimpi yang berulang, sehingga mimpi dapat menjadi salah satu sumber informasi mengenai fokus mental dan pengalaman emosional individu \cite{weinstein_2018}. Dalam perspektif psikologi analitik, Jung juga memandang mimpi sebagai media yang membantu individu memahami aspek-aspek psikologis yang tidak sepenuhnya disadari ketika berada dalam kondisi terjaga \cite{khodarahimi_2009}.
+
+Meskipun demikian, pengalaman mimpi umumnya hanya diingat dalam waktu yang singkat setelah seseorang bangun sehingga banyak detail yang terlupakan apabila tidak segera didokumentasikan. Praktik \textit{dream journaling} yang dilakukan secara konsisten diketahui mampu meningkatkan kemampuan mengingat mimpi (\textit{dream recall}) serta memudahkan identifikasi pola tema, simbol, maupun emosi yang muncul dari waktu ke waktu \cite{hsu_wu_2015, sleep_foundation_dream_journal}. Dokumentasi yang dilakukan secara sistematis memungkinkan individu memperoleh bahan refleksi yang lebih kaya dibandingkan pencatatan yang bersifat sporadis, sehingga proses mengenali pola pengalaman maupun dinamika emosional dapat dilakukan secara lebih terstruktur.
+
+Hubungan antara mimpi dan \textit{psychological well-being} tidak bersifat sederhana maupun linear. \textit{Dream content} tidak terbukti secara langsung memprediksi \textit{psychological well-being}, sehingga mimpi tidak dapat digunakan sebagai indikator tunggal kondisi psikologis seseorang. Namun demikian, mimpi tetap memiliki nilai sebagai media refleksi karena melibatkan proses regulasi emosi, konsolidasi memori, dan pemrosesan pengalaman, sehingga analisis mimpi berpotensi dimanfaatkan sebagai alat refleksi pendukung (\textit{supplementary therapeutic tool}) apabila digunakan secara tepat dan bertanggung jawab \cite{mathur_sethi_2025}.
+
+\section{Tujuan Pengembangan}
+Pengembangan SOMNIA bertujuan untuk mendukung peningkatan \textit{self-awareness} masyarakat melalui analisis mimpi berbasis kecerdasan buatan, sebagai langkah awal dalam mendukung kesejahteraan psikologis secara mandiri. Secara khusus, tujuan pengembangan ini adalah:
+\begin{enumerate}
+    \item \textbf{Mendukung Peningkatan Self-Awareness:} Mengembangkan fitur analisis dan visualisasi tren mimpi, tema, simbol, serta emosi dari waktu ke waktu untuk membantu pengguna mengenali pola pengalaman dan dinamika emosional sebagai bahan refleksi diri.
+    \item \textbf{Memfasilitasi Refleksi Diri melalui Dream Journaling:} Menyediakan media pencatatan mimpi yang terstruktur serta analisis otomatis berbasis \textit{Artificial Intelligence} (AI) untuk membantu pengguna mendokumentasikan dan mengeksplorasi pengalaman mimpi secara lebih sistematis.
+    \item \textbf{Memperkaya Pengalaman Self Reflection:} Mengembangkan fitur generasi ilustrasi mimpi berbasis AI (\textit{AI Dream Visualization}) yang mengubah deskripsi mimpi menjadi representasi visual sebagai media refleksi yang lebih menarik, personal, dan kreatif.
+    \item \textbf{Menyediakan Tempat Berbagi Pengalaman:} Membangun komunitas digital yang aman bagi pengguna untuk berbagi pengalaman mimpi, berdiskusi, serta memperoleh perspektif dari pengguna lain sebagai bentuk dukungan sosial dengan tetap menghormati privasi pengguna.
+    \item \textbf{Menyajikan Insight Personal:} Mengembangkan \textit{dashboard} personal yang menyajikan statistik, riwayat, kalender mimpi, serta ringkasan pola mimpi secara interaktif sehingga pengguna lebih mudah melakukan refleksi terhadap pengalaman yang telah didokumentasikan.
+    \item \textbf{Peringatan Dini Emosi Negatif:} Mengembangkan fitur yang mengidentifikasi kecenderungan emosi negatif berdasarkan riwayat emosi pengguna dan memberikan rekomendasi suportif seperti berbicara dengan orang terdekat, atau mempertimbangkan konsultasi dengan tenaga profesional apabila diperlukan.
+\end{enumerate}
+
+\section{Manfaat Pengembangan}
+Pengembangan SOMNIA diharapkan dapat menjadi media digital yang mendukung proses \textit{self-awareness} melalui aktivitas \textit{dream journaling}, serta memberikan manfaat sebagai berikut:
+\begin{itemize}
+    \item \textbf{Bagi Pengguna:} Membantu pengguna mendokumentasikan pengalaman mimpi secara terstruktur, mengenali pola emosi, tema, dan simbol yang muncul dari waktu ke waktu, serta mendukung proses \textit{self-reflection} melalui analisis dan visualisasi berbasis kecerdasan buatan.
+    \item \textbf{Bagi Kesejahteraan Psikologis:} Mendukung pembentukan \textit{self-awareness} sebagai salah satu faktor yang berkontribusi terhadap \textit{psychological well-being}, melalui penyediaan media refleksi yang membantu pengguna memahami pengalaman dan dinamika emosinya secara lebih mendalam.
+    \item \textbf{Bagi Masyarakat:} Menyediakan ruang komunitas digital yang aman bagi pengguna untuk berbagi pengalaman mimpi, bertukar perspektif, dan membangun dukungan sosial secara positif tanpa mengesampingkan privasi pengguna.
+    \item \textbf{Bagi Pengembangan Ilmu Pengetahuan:} Mendorong pengembangan kajian mengenai pemanfaatan \textit{dream journaling}, \textit{self-reflection}, dan kecerdasan buatan dalam mendukung \textit{self-awareness}, serta membuka peluang pengembangan penelitian pada bidang psikologi, interaksi manusia dan komputer (\textit{Human-Computer Interaction}), dan kecerdasan buatan.
+    \item \textbf{Bagi Pengembangan Teknologi:} Menunjukkan implementasi teknologi \textit{Artificial Intelligence} dalam pengembangan platform refleksi diri melalui analisis teks, visualisasi mimpi, dan analisis pola emosi, sehingga memperluas penerapan AI pada aplikasi berbasis \textit{personal well-being}.
+\end{itemize}
+
+\section{Batasan Aplikasi}
+Untuk menjaga fokus pengembangan dan memastikan kualitas produk, aplikasi Somnia memiliki batasan sebagai berikut:
+\begin{enumerate}
+    \item Analisis mimpi yang dihasilkan bersifat reflektif dan edukatif, bukan merupakan diagnosis medis atau psikologis. Aplikasi ini secara eksplisit menyatakan dirinya sebagai alat refleksi diri, bukan perangkat medis.
+    \item Aplikasi dikembangkan berbasis \textit{web} menggunakan \textit{single-page application} (SPA) dan belum tersedia dalam bentuk \textit{mobile application} (\textit{iOS} atau \textit{Android}).
+    \item Analisis kecerdasan buatan menggunakan model bahasa yang telah diidentifikasi dan dikalibrasi untuk bahasa Indonesia, sehingga akurasi analisis dapat bervariasi tergantung kualitas dan panjang deskripsi mimpi yang dimasukkan pengguna.
+    \item Fitur pelacakan tren emosi hanya tersedia setelah pengguna memiliki minimal lima entri mimpi yang telah dianalisis.
+    \item Generasi gambar seni visual mimpi menggunakan penyedia gambar AI eksternal (Pollinations Flux) yang memerlukan koneksi internet.
+    \item Fitur komunitas menggunakan nama samaran (\textit{pseudonym}) untuk melindungi privasi pengguna, dan tidak mendukung unggahan berisi konten yang melanggar norma komunitas.
+    \item Kapasitas penyimpanan data dibatasi sesuai dengan infrastruktur hosting yang digunakan, yang mempengaruhi jumlah entri mimpi dan riwayat percakapan yang dapat disimpan per pengguna.
+\end{enumerate}
+
+\clearpage
+
+% ==================================================================
+% BAB 2 - METODOLOGI PENGEMBANGAN SOFTWARE
+% ==================================================================
+\chapter[\tocboldsection{Metodologi Pengembangan Software}]{Metodologi Pengembangan Software}
+
+\section{Tahap Pengembangan}
+Dalam pengembangan aplikasi Somnia, tim menggunakan pendekatan \textit{spec-driven iterative development} yang menggabungkan elemen dari metode \textit{Agile} dan \textit{Waterfall}. Pendekatan ini dipilih karena kompleksitas aplikasi yang memerlukan perencanaan spesifikasi yang matang terlebih dahulu, namun tetap memerlukan fleksibilitas untuk iterasi berbasis \textit{code review} dan perbaikan berkelanjutan.
+
+Adapun tahapan pengembangan yang dilaksanakan sebagai berikut:
+
+\subsection{Perencanaan dan Spesifikasi}
+Pada tahap awal, tim menyusun dokumen spesifikasi yang mencakup spesifikasi fitur, desain basis data, kontrak API, desain arsitektur kecerdasan buatan, dan perencanaan keamanan. Setiap aspek dirancang secara mendetail sebelum implementasi dimulai untuk memastikan konsistensi arsitektur dan keselarasan antar komponen.
+
+\subsection{Implementasi (\textit{Implementation})}
+Tahap implementasi dilakukan secara paralel pada komponen \textit{backend} dan \textit{frontend}. Backend dikembangkan dengan pendekatan \textit{API-first}, di mana semua endpoint dan kontrak data telah ditetapkan terlebih dahulu. \textit{Frontend} dikembangkan menggunakan pola \textit{component-based architecture} dengan pemisahan yang jelas antara logika bisnis dan tampilan antarmuka.
+
+\subsection{Pengujian dan \textit{Code Review}}
+Setiap fitur yang diimplementasikan mengalami proses \textit{code review} internal tim untuk mengidentifikasi \textit{bug}, \textit{anti-pattern}, duplikasi kode, dan celah keamanan. Hasil \textit{review} diklasifikasikan berdasarkan prioritas (P1 hingga P4) untuk menentukan urutan perbaikan.
+
+\subsection{Deploy dan \textit{Maintenance}}
+Setelah pengujian selesai, aplikasi di-deploy ke lingkungan produksi. \textit{Frontend} di-hosting di Vercel dan \textit{backend} di-hosting di Railway menggunakan Docker. Proses pemeliharaan dilakukan secara berkelanjutan berdasarkan umpan balik pengguna dan temuan dari log sistem.
+
+\section{Jadwal dan Alur Kerja}
+Pengembangan Somnia dibagi menjadi beberapa sprints dengan fokus pada fitur-fitur tertentu. Alur kerja tim menggunakan pendekatan \textit{spec-driven development} dengan tahapan sebagai berikut:
+
+\begin{enumerate}
+    \item \textbf{Pembuatan Spesifikasi:} Tim menyusun dokumen spesifikasi fitur secara detail sebelum memulai implementasi.
+    \item \textbf{Implementasi Backend:} Pengembangan \textit{API endpoints}, logika bisnis, integrasi \textit{AI provider}, dan manajemen basis data.
+    \item \textbf{Implementasi Frontend:} Pengembangan komponen antarmuka pengguna, integrasi dengan \textit{API backend}, dan pengelolaan status \textit{state management}.
+    \item \textbf{Integrasi dan Pengujian:} Penggabungan komponen frontend dan backend, pengujian end-to-end, serta perbaikan \textit{bug} berdasarkan hasil \textit{code review}.
+    \item \textbf{Deploy ke Produksi:} Pemutakhiran kontainer \textit{backend} ke Railway dan penyegaran (\textit{deployment}) \textit{frontend} ke Vercel.
+\end{enumerate}
+
+\clearpage
+
+% ==================================================================
+% BAB 3 - ANALISIS DESAIN SOFTWARE
+% ==================================================================
+\chapter[\tocboldsection{Analisis Desain Software}]{Analisis Desain Software}
+
+\section{Teknologi yang Digunakan (\textit{Tech Stack})}
+Proyek Somnia---Penganalisis Jurnal Mimpi berbasis kecerdasan buatan---dibangun menggunakan arsitektur modern yang memisahkan logika \textit{backend} (analisis AI, penyimpanan data, autentikasi) dari lapisan presentasi (antarmuka pengguna). Kedua aplikasi (\textit{backend} dan \textit{frontend}) di-\textit{deploy} sebagai kontainer terpisah di atas Docker Swarm melalui CapRover.
+
+\subsection{\textit{Backend API} --- Somnia API}
+\textit{Backend} Somnia berperan sebagai pusat pemrosesan data mimpi, penyedia layanan analisis kecerdasan buatan, manajemen autentikasi pengguna, serta penyimpanan dan pengelolaan konten komunitas. \textit{Backend} diimplementasikan sebagai Next.js Application yang juga berfungsi sebagai \textit{API server} (\textit{Backend-as-a-Service}).
+
+\subsubsection*{Framework \& Runtime}
+Berikut adalah komponen framework dan runtime backend:
+\begin{itemize}
+    \item \textbf{Framework:} Next.js (App Router) 15.1 --- Full-stack framework dengan dukungan API Routes, Server Components, dan SSG
+    \item \textbf{Runtime:} Node.js 20 (Alpine Linux) --- Lingkungan eksekusi JavaScript di sisi server
+    \item \textbf{Bahasa Pemrograman:} TypeScript 5.7 --- Penulisan kode dengan tipe statis untuk meningkatkan kualitas dan maintainability
+\end{itemize}
+
+Next.js dipilih karena kemampuannya menggabungkan \textit{server-side rendering} (SSR) dan API Routes dalam satu kodebase, sehingga \textit{backend} dapat melayani permintaan REST API dan halaman web secara bersamaan tanpa perlu framework terpisah. App Router (konvensi folder \texttt{app/api/...}) menyediakan struktur modular untuk setiap endpoint API.
+
+\subsubsection*{Database \& ORM}
+Berikut adalah komponen database dan ORM backend:
+\begin{itemize}
+    \item \textbf{Database:} PostgreSQL 14.5 --- Database relasional utama untuk penyimpanan data pengguna, mimpi, komunitas, dan riwayat AI
+    \item \textbf{ORM:} Prisma Client 6.2 --- Object-Relational Mapping yang menyediakan type-safe queries dan automatic migration
+    \item \textbf{Skema:} Prisma Schema (PostgreSQL provider) --- Definisi 10+ model: User, Session, Dream, Analysis, Symbol, Emotion, CommunityPost, Comment, Reaction, Notification, Report, Bookmark, ContentReport, AuditLog
+\end{itemize}
+
+PostgreSQL dipilih karena kehandalannya (ACID compliance), performa query yang optimal untuk data terstruktur, dan dukungan fitur advanced seperti full-text search dan JSON operations. Prisma digunakan sebagai ORM untuk menghasilkan type-safe database queries secara otomatis berdasarkan skema yang didefinisikan, mengurangi risiko kesalahan tipe data dan meningkatkan produktivitas pengembangan.
+
+Skema database mendukung fitur-fitur kunci seperti:
+\begin{itemize}
+    \item Soft delete pada tabel Dream (field \texttt{deletedAt}) untuk pemulihan data
+    \item Index pada field \texttt{userId} untuk optimalisasi query per-user
+    \item Foreign key cascade delete untuk integritas referensial
+    \item Field timestamp otomatis (\texttt{createdAt}, \texttt{updatedAt})
+\end{itemize}
+
+\subsubsection*{Autentikasi \& Keamanan}
+Berikut adalah komponen autentikasi dan keamanan backend:
+\begin{itemize}
+    \item \textbf{Password Hashing:} bcryptjs 3.0 --- Hashing password dengan salt rounds untuk keamanan penyimpanan kredensial
+    \item \textbf{Session Management:} Custom token-based session --- Generate random 32-byte hex token, simpan di database Session model, expiry 30 hari
+    \item \textbf{Cookie:} HttpOnly Cookie (djs-session) --- Menyimpan session token untuk akses same-origin
+    \item \textbf{Bearer Token:} Authorization Header --- Menyimpan session token untuk akses cross-origin (frontend SPA)
+    \item \textbf{Rate Limiting:} Custom in-memory limiter --- Maksimal 8 request per 60 detik per IP pada endpoint autentikasi
+    \item \textbf{Input Validation:} Zod 3.24 --- Schema validation untuk semua payload request (register, login, dream, community, dll.)
+    \item \textbf{Audit Logging:} Custom audit service --- Pencatatan semua aktivitas autentikasi dan tindakan sensitif
+\end{itemize}
+
+Sistem autentikasi menggunakan pendekatan hybrid: cookie HttpOnly untuk akses dari aplikasi yang sama (same-origin) dan Bearer token di header Authorization untuk akses dari \textit{frontend} yang terpisah (cross-origin). Setiap login menghasilkan token session baru yang disimpan dalam tabel \texttt{Session} dengan expiry 30 hari. Rate limiting diterapkan pada endpoint login untuk mencegah brute force attack.
+
+\subsubsection*{Kecerdasan Buatan (AI)}
+Berikut adalah komponen kecerdasan buatan backend:
+\begin{itemize}
+    \item \textbf{AI Engine Utama:} Gemini (Google Gen AI SDK) --- Analisis mimpi, deteksi emosi, identifikasi simbol, dan analisis pola
+
+    \item \textbf{AI Gratis:} Pollinations.ai --- Provider tanpa API key untuk mode demo dan akses gratis
+    \item \textbf{AI Demo Lokal:} Local engine (rule-based + lexicon) --- Mesin analisis berbasis kamus bilingual tanpa dependensi API eksternal
+    \item \textbf{AI Image Generation:} Pollinations.ai --- Generasi gambar ilustrasi mimpi dari deskripsi teks
+    \item \textbf{NLP Lexicon:} Bilingual Symbol Lexicon (359+ entri) --- Kamus simbol mimpi bilingual (Inggris-Indonesia) untuk deteksi keyword dan interpretasi
+    \item \textbf{Mental Health Detection:} Custom service --- Deteksi pola emosional negatif untuk peringatan dini
+\end{itemize}
+
+Sistem AI menggunakan arsitektur provider-agnostic (polymorphic) yang memungkinkan switching provider secara dinamis berdasarkan konfigurasi environment:
+\begin{enumerate}
+    \item \textbf{Gemini}---aktif jika \texttt{GEMINI\_API\_KEY} tersedia (prioritas pertama)
+    \item \textbf{Claude/Anthropic}---aktif jika \texttt{ANTHROPIC\_API\_KEY} tersedia
+    \item \textbf{Free Hybrid}---default: Pollinations untuk companion chat + local engine untuk analisis terstruktur
+    \item \textbf{Local}---mode fully offline (\texttt{AI\_MODE=local})
+\end{enumerate}
+
+Struktur output AI terstandardisasi melalui interface \texttt{DreamAnalysisResult} yang mencakup: summary naratif, dominantEmotion, emotionIntensity (0-100), daftar emosi terdeteksi dengan penjelasan, simbol teridentifikasi, tema utama, refleksi, rekomendasi, dan suggestedQuestions. Sistem juga menyediakan context history (20 mimpi terbaru + agregasi simbol \& emosi) untuk analisis yang lebih kontekstual.
+
+Kamus simbol (lexicon) terdiri dari 359+ entri dengan keyword matching bilingual (Inggris dan Indonesia), kategorisasi (Nature, Creature, Action, Place, Object, People, Event), serta mapping ke emosi yang terkait.
+
+\subsubsection*{Struktur API \& Layanan}
+\textit{Backend} menyediakan 40+ endpoint API terorganisir dalam route handler Next.js:
+
+\begin{center}
+    \includegraphics[width=0.7\textwidth]{group api 1.png}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{group api 2.png}
+    \caption{Struktur API \& Layanan Backend (Lanjutan)}
+\end{figure}
+
+\subsubsection*{Deployment \& Infrastruktur Backend}
+Berikut adalah komponen deployment dan infrastruktur backend:
+\begin{itemize}
+    \item \textbf{Container Runtime:} Docker Engine (Docker Swarm) --- Container orchestration
+    \item \textbf{Application Platform:} CapRover --- Manajemen aplikasi berbasis Docker Swarm
+    \item \textbf{Base Image:} node:20-alpine --- Container image minimal untuk Node.js
+    \item \textbf{Reverse Proxy:} Nginx (CapRover) --- Load balancing dan SSL termination
+    \item \textbf{SSL/TLS:} Let's Encrypt (certbot) --- Sertifikat SSL otomatis
+    \item \textbf{Domain:} be-somnia.hallojanu.xyz --- Subdomain backend melalui Cloudflare DNS
+    \item \textbf{Container Image:} img-captain-somnia-api:24 --- Docker image versi 24
+    \item \textbf{Port Internal:} 3000 --- Port aplikasi di dalam kontainer
+    \item \textbf{Cloudflare Tunnel:} cloudflared --- Ekspos layanan ke internet tanpa buka port fisik
+\end{itemize}
+
+Build pipeline Dockerfile: install dependencies --- generate Prisma Client --- build Next.js production --- jalankan \texttt{prisma db push} otomatis --- start server. Environment variables (\texttt{DATABASE\_URL}, API keys, dll.) dikonfigurasi melalui CapRover dashboard.
+
+\subsection{\textit{Frontend} --- Somnia Frontend}
+\textit{Frontend} Somnia adalah Single Page Application (SPA) yang dibangun dengan pendekatan static-first dan client-side rendering, berkomunikasi dengan \textit{backend API} melalui HTTP REST.
+
+\subsubsection*{Framework \& Runtime}
+Berikut adalah komponen framework dan runtime frontend:
+\begin{itemize}
+    \item \textbf{Framework:} Next.js (App Router) 15.1 --- Full-stack framework untuk rendering halaman dan routing
+    \item \textbf{Runtime:} Node.js --- Lingkungan eksekusi JavaScript
+    \item \textbf{Bahasa Pemrograman:} TypeScript 5.7 --- Penulisan kode dengan tipe statis
+\end{itemize}
+
+\textit{Frontend} juga menggunakan Next.js dengan App Router, memanfaatkan fitur Route Groups untuk organisasi struktur halaman: (auth) untuk halaman login/register dan (app) untuk halaman yang memerlukan autentikasi (dashboard, mimpi, komunitas, dll.).
+
+\subsubsection*{Styling \& Visual}
+Berikut adalah komponen styling dan visual frontend:
+\begin{itemize}
+    \item \textbf{Utility CSS Framework:} Tailwind CSS 4.0 --- Styling berbasis utility class
+    \item \textbf{PostCSS Plugin:} @tailwindcss/postcss 4.0 --- Integrasi Tailwind dengan build system Next.js
+    \item \textbf{Class Merging:} tailwind-merge 3.6 --- Penggabungan class Tailwind tanpa konflik
+\end{itemize}
+
+Tailwind CSS v4 dipilih karena pendekatan utility-first yang memungkinkan rapid prototyping tanpa menulis CSS custom, serta performa build yang optimal dengan PostCSS. Sistem mendukung dua tema (dark/light) yang dapat diubah oleh pengguna.
+
+\subsubsection*{State Management \& Data Fetching}
+Berikut adalah komponen state management dan data fetching frontend:
+\begin{itemize}
+    \item \textbf{Data Fetching:} SWR 2.4 --- React hook untuk data fetching dengan caching dan revalidation
+    \item \textbf{API Cache:} Custom cache layer --- Manajemen cache API client-side untuk mengurangi request ke server
+    \item \textbf{State Management:} Custom hooks (use-api, use-mutation) --- Abstraksi fetch dan mutation tanpa library state management berat
+    \item \textbf{Prefetching:} Custom prefetch --- Pre-fetch data sebelum navigasi halaman untuk UX yang responsif
+\end{itemize}
+
+Sistem menggunakan pendekatan lightweight: SWR untuk data fetching dan caching, combined dengan custom hooks \texttt{useApi} dan \texttt{useMutation} untuk operasi read/write ke \textit{backend}. Tidak ada Redux atau Zustand karena kompleksitas state yang tidak memerlukan state management global.
+
+\subsubsection*{Autentikasi Frontend}
+Berikut adalah komponen autentikasi frontend:
+\begin{itemize}
+    \item \textbf{Token Storage:} localStorage (somnia-token) --- Menyimpan Bearer token untuk cross-origin auth
+    \item \textbf{API Integration:} Bearer token di header Authorization --- Setiap request ke backend menyertakan token
+    \item \textbf{Auto-redirect:} 401 to /login --- Redirect otomatis ke login jika token invalid/expired
+    \item \textbf{API Wrapper:} Custom api() client --- Envelope pattern: \{\texttt{success, data, message, errors}\}
+\end{itemize}
+
+\textit{Frontend} menggunakan Bearer token yang disimpan di localStorage untuk autentikasi cross-origin ke \textit{backend API}. Setiap request otomatis menyertakan token di header \texttt{Authorization: Bearer <token>}. Jika server mengembalikan 401, token dibersihkan dan user di-redirect ke halaman login.
+
+\subsubsection*{UI Components \& Layout}
+Berikut adalah komponen UI dan layout frontend:
+\begin{itemize}
+    \item \textbf{Icon Library:} Lucide React 0.468 --- Ikon vektor konsisten untuk seluruh aplikasi
+    \item \textbf{Chart Library:} Recharts 2.15 --- Visualisasi data mimpi (tren emosi, distribusi simbol, statistik)
+    \item \textbf{Date Formatting:} date-fns 4.1 --- Format dan manipulasi tanggal mimpi
+\end{itemize}
+
+Komponen UI kustom dibangun secara modular:
+\begin{itemize}
+    \item \textbf{Base Components:} Button, Card, Badge, Input, Modal, SearchBar, SegmentedControl, Skeleton, Toast, EmptyState
+    \item \textbf{Layout Components:} Sidebar, ThemeApplier, PageHeader, Stars (dekoratif)
+    \item \textbf{Feature Components:} DreamCard, DreamForm, AnalysisPanel, VisualizationPanel, CompanionChat, GenerateReport, NotificationList, TrendCharts, SettingsForm (Profile/Preferences/Security/DangerZone sections)
+\end{itemize}
+
+\subsubsection*{Halaman \& Fitur}
+\textit{Frontend} memiliki 30+ halaman terorganisir dalam route groups:
+\begin{itemize}
+    \item \textbf{(auth)} \texttt{/login}, \texttt{/register} --- Autentikasi pengguna
+    \item \textbf{(app)} \texttt{/} (dashboard) --- Ringkasan statistik, mimpi terbaru, quick actions
+    \item \textbf{(app)} \texttt{/onboarding} --- Setup awal akun (avatar, preferensi)
+    \item \textbf{(app)} \texttt{/dreams} (list, new, edit) --- CRUD jurnal mimpi
+    \item \textbf{(app)} \texttt{/companion} --- Percakapan AI companion
+    \item \textbf{(app)} \texttt{/community} (list, detail) --- Forum komunitas
+    \item \textbf{(app)} \texttt{/calendar} --- Kalender mimpi
+    \item \textbf{(app)} \texttt{/gallery} --- Galeri ilustrasi AI
+    \item \textbf{(app)} \texttt{/reports} (list, detail) --- Laporan berkala
+    \item \textbf{(app)} \texttt{/trends} --- Analisis tren mimpi
+    \item \textbf{(app)} \texttt{/symbols} (list, detail) --- Pustaka simbol mimpi
+    \item \textbf{(app)} \texttt{/notifications} --- Daftar notifikasi
+    \item \textbf{(app)} \texttt{/settings} --- Preferensi, profil, keamanan
+    \item \textbf{(app)} \texttt{/admin} --- Dashboard dan moderasi admin
+\end{itemize}
+
+\subsubsection*{Deployment \& Infrastruktur Frontend}
+Berikut adalah komponen deployment dan infrastruktur frontend:
+\begin{itemize}
+    \item \textbf{Container Runtime:} Docker Engine (Docker Swarm) --- Container orchestration
+    \item \textbf{Application Platform:} CapRover --- Manajemen aplikasi berbasis Docker Swarm
+    \item \textbf{Reverse Proxy:} Nginx (CapRover) --- Load balancing dan SSL termination
+    \item \textbf{SSL/TLS:} Let's Encrypt (certbot) --- Sertifikat SSL otomatis
+    \item \textbf{DNS:} Cloudflare --- Manajemen DNS dan CDN
+    \item \textbf{Cloudflare Tunnel:} cloudflared --- Ekspos layanan ke internet
+    \item \textbf{Image Optimization:} Disabled (unoptimized) --- Gambar dilayani langsung oleh backend API
+\end{itemize}
+
+\textit{Frontend} terhubung ke \textit{backend} melalui Next.js Rewrites: semua request ke /api/* di-rewrite ke \texttt{https://be-somnia.hallojanu.xyz/api/*} sehingga \textit{frontend} dan \textit{backend} terlihat seperti satu domain dari sisi pengguna.
+
+\subsection{Diagram Arsitektur Teknologi}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{diagram.png}
+    \caption{Diagram Arsitektur Teknologi Somnia}
+\end{figure}
+
+\subsection{Rangkuman Teknologi}
+Berikut adalah rangkuman teknologi yang digunakan pada aplikasi Somnia:
+\begin{description}
+    \item[Backend Framework:] Next.js 15 (App Router) + TypeScript 5.7
+    \item[Frontend Framework:] Next.js 15 (App Router) + TypeScript 5.7
+    \item[Database:] PostgreSQL 14.5
+    \item[ORM:] Prisma Client 6.2
+    \item[AI/ML:] Gemini (Google Gen AI), Claude/Anthropic, Pollinations.ai, Local Engine
+    \item[Autentikasi:] Custom session tokens (cookie + Bearer), bcryptjs 3.0
+    \item[Validasi:] Zod 3.24
+    \item[Styling:] Tailwind CSS 4.0
+    \item[Charting:] Recharts 2.15
+    \item[Icons:] Lucide React 0.468
+    \item[Deployment:] CapRover + Docker Swarm
+    \item[Reverse Proxy:] Nginx (CapRover)
+    \item[SSL:] Let's Encrypt (certbot)
+    \item[DNS/CDN:] Cloudflare
+    \item[Networking:] Cloudflare Tunnel (cloudflared)
+    \item[Build Tool:] SWC (Next.js compiler)
+    \item[Container Base:] node:20-alpine
+    \item[Language:] TypeScript
+\end{description}
+
+Catatan: Seluruh teknologi dipilih berdasarkan pertimbangan performa, maintainability, ekosistem TypeScript yang matang, serta kompatibilitas dengan infrastruktur container-based (Docker Swarm/CapRover) yang sudah ada.
+
+\section{Fitur dan Cara Kerja Aplikasi}
+Aplikasi Somnia memiliki sejumlah fitur utama yang saling terintegrasi untuk memberikan pengalaman jurnal mimpi yang komprehensif dan mendalam. Berikut adalah penjelasan masing-masing fitur beserta cara kerjanya:
+
+\subsection{Autentikasi Pengguna}
+Somnia menyediakan fitur registrasi dan login menggunakan email dan kata sandi. Kata sandi di-hash menggunakan \textit{bcryptjs} dengan salt round yang aman sebelum disimpan di basis data. Setelah login, sesi pengguna disimpan dalam \textit{httpOnly cookie} untuk mencegah serangan \textit{Cross-Site Scripting} (XSS). \textit{Token Bearer} juga disediakan untuk kebutuhan autentikasi lintas-domain (\textit{cross-origin}).
+
+\subsection{Manajemen Jurnal Mimpi}
+Fitur inti Somnia memungkinkan pengguna untuk membuat, mengedit, melihat, menghapus, dan mengarsipkan entri mimpi. Setiap entri mimpi mencakup judul, deskripsi naratif, penanda suasana hati (\textit{mood emoji}), durasi tidur, dan lampiran gambar. Setelah entri disimpan, sistem secara otomatis melakukan analisis AI untuk menghasilkan insight yang mencakup ringkasan, emosi dominan dengan alasan, simbol yang terdeteksi dengan tingkat kepercayaan, tema, wawasan reflektif, rekomendasi, dan pertanyaan pancing untuk refleksi lebih lanjut. Proses analisis bersifat \textit{versioned}---artinya setiap regenerasi analisis menghasilkan versi baru tanpa menimpa versi sebelumnya.
+
+\subsection{Analisis Emosi dan Tren}
+Somnia mendeteksi 10 emosi dasar (5 positif, 4 negatif, dan 1 netral) pada setiap analisis mimpi. Setiap emosi memiliki warna dan nada (\textit{tone}) yang khas. Data emosi dikumpulkan dan divisualisasikan melalui grafik tren yang menunjukkan keseimbangan emosi positif dan negatif seiring waktu. Fitur ini membantu pengguna mengidentifikasi pola emosional jangka panjang mereka.
+
+\subsection{Pustaka Simbol Mimpi}
+Aplikasi menyediakan kamus berisi lebih dari 40 simbol mimpi yang umum ditemukan, lengkap dengan interpretasi dalam bahasa Indonesia. Simbol dikelompokkan ke dalam kategori seperti Alam, Makhluk, Aksi, Tempat, Benda, Orang, dan Acara. Pengguna dapat menjelajahi simbol-simbol ini, melihat emosi yang terkait, dan menandai simbol favorit sebagai \textit{bookmark}.
+
+\subsection{Galeri Visual Mimpi}
+Setiap entri mimpi dilengkapi dengan gambar seni visual yang di-generate oleh kecerdasan buatan berdasarkan emosi dan simbol dalam mimpi tersebut. Gambar ini berfungsi sebagai media refleksi tambahan yang membantu pengguna memahami mimpi mereka melalui perspektif visual yang unik.
+
+\subsection{Kalender Mimpi}
+Fitur kalender menyajikan pandangan bulanan dan mingguan dari riwayat mimpi pengguna. Setiap tanggal yang memiliki entri mimpi ditandai dengan indikator warna sesuai emosi dominan pada hari tersebut, memungkinkan pengguna menelusuri mimpi mereka berdasarkan kronologi.
+
+\subsection{Pelaporan Kesejahteraan}
+Somnia menghasilkan laporan kesejahteraan mingguan, bulanan, dan tahunan yang berisi observasi komprehensif tentang kondisi emosional pengguna, tren emosi, simbol yang paling sering muncul, dan pertanyaan reflektif. Laporan ini dapat diekspor untuk dicetak atau disimpan sebagai dokumen.
+
+\subsection{Teman Mimpi (\textit{AI Companion})}
+Fitur \textit{chatbot} yang berfungsi sebagai teman bercerita tentang mimpi. \textit{AI Companion} memiliki akses ke riwayat lengkap mimpi pengguna, sehingga dapat memberikan respons yang personal dan kontekstual, seperti mengutip mimpi spesifik, mengidentifikasi pola berulang, atau membahas tren emosi yang sedang terjadi.
+
+\subsection{Komunitas Anonim}
+Somnia menyediakan ruang komunitas di mana pengguna dapat berbagi mimpi mereka secara anonim dengan nama samaran. Fitur ini mencakup kemampuan berkomentar, bereaksi (\textit{heart/hug/sparkle/insight}), dan melaporkan konten yang tidak sesuai. Moderasi konten dilakukan melalui mekanisme \textit{report} dan \textit{resolve/dismiss} oleh administrator.
+
+\subsection{Deteksi Pola Negatif}
+Somnia secara proaktif menganalisis apakah 70\% atau lebih dari 10 mimpi terakhir pengguna memiliki emosi dominan negatif. Jika terdeteksi, sistem akan mengirimkan notifikasi suportif yang mengarahkan pengguna ke halaman laporan kesejahteraan. Mekanisme ini memiliki \textit{cooldown} 7 hari untuk mencegah spam notifikasi dan secara eksplisit menyatakan bahwa ini bukanlah diagnosis medis.
+
+\subsection{Pengaturan dan Privasi}
+Pengguna dapat mengelola profil, memilih avatar, mengaktifkan atau menonaktifkan tema gelap/terang, mengatur preferensi notifikasi (waktu dan ringkasan), mengaktifkan atau menonaktifkan memori AI, mengubah kata sandi, dan menghapus akun secara permanen.
+
+\subsection{Panel Administrasi}
+Fitur admin memungkinkan moderator untuk mengelola laporan konten, mengelola pengguna, dan meninjau log audit untuk menjaga kualitas dan keamanan komunitas.
+
+\section{Tangkapan Layar Mockup/Antarmuka}
+Berikut adalah tangkapan layar antarmuka aplikasi Somnia yang menunjukkan berbagai fitur dan halaman yang tersedia:
+
+\subsection{Halaman Utama dan Autentikasi}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/01-hompage.png}}
+    \caption{Halaman Utama (Homepage) Somnia}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/02-register.png}}
+    \caption{Halaman Registrasi Pengguna}
+\end{figure}
+
+\subsection{Dasbor dan Jurnal Mimpi}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/03-dashboard.png}}
+    \caption{Dasbor Utama setelah Login}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/04-list mimpi.png}}
+    \caption{Daftar Jurnal Mimpi Pengguna}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/05-create mimpi.png}}
+    \caption{Formulir Membuat Entri Mimpi Baru}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/06-detail mimpi after create.png}}
+    \caption{Detail Mimpi Setelah Dibuat dengan Analisis AI}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/07-edit mimpi.png}}
+    \caption{Formulir Mengedit Entri Mimpi yang Sudah Ada}
+\end{figure}
+
+\subsection{Kalender dan Tren Emosi}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/08-kalender.png}}
+    \caption{Tampilan Kalender Mimpi Bulanan}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/09-tren emosi.png}}
+    \caption{Grafik Tren Emosi Pengguna Seiring Waktu}
+\end{figure}
+
+\subsection{Galeri Visual dan Pustaka Simbol}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/10-galeri visual mimpi.png}}
+    \caption{Galeri Visual Seni AI yang Digenerate dari Mimpi}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/11-pustaka simbol.png}}
+    \caption{Pustaka Simbol Mimpi dengan Kategori}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/12-detail simbol.png}}
+    \caption{Detail Informasi Satu Simbol Mimpi}
+\end{figure}
+
+\subsection{Laporan dan Komunitas}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/13-export laporan.png}}
+    \caption{Proses Ekspor Laporan Kesejahteraan}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/14-chat bot teman mimpi.png}}
+    \caption{Teman Mimpi---Chatbot AI untuk Diskusi Mimpi}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/15-komunitas.png}}
+    \caption{Halaman Komunitas Anonim untuk Berbagi Mimpi}
+\end{figure}
+
+\subsection{Notifikasi dan Pengaturan}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/16-notifikasi.png}}
+    \caption{Daftar Notifikasi Pengguna}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/17-negative patterd notifikasi.png}}
+    \caption{Notifikasi Deteksi Pola Emosi Negatif}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/18-setting.png}}
+    \caption{Pengaturan Akun dan Preferensi Pengguna}
+\end{figure}
+
+\subsection{Panel Administrasi}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.85\textwidth]{screenshot/19-admin panel - report content test.png}}
+    \caption{Panel Administrasi untuk Moderasi Konten}
+\end{figure}
+
+\section{Panduan Singkat Instalasi/Pemasangan Produk}
+
+Berikut adalah langkah-langkah untuk menjalankan aplikasi Somnia secara lokal:
+
+\subsection{Prasyarat}
+\begin{itemize}
+    \item \textbf{Node.js} versi 18 atau lebih baru
+    \item \textbf{npm} (Node Package Manager)
+    \item \textbf{Git} untuk mengakses repositori kode
+    \item \textbf{Docker} (opsional, untuk menjalankan backend dalam kontainer)
+\end{itemize}
+
+\subsection{Instalasi Backend}
+\begin{enumerate}
+    \item Clone repositori backend:
+    \begin{lstlisting}[style=terminalstyle]
+git clone https://github.com/muhamadabel/somnia-be.git
+cd somnia-be
+    \end{lstlisting}
+
+    \item Install dependencies:
+    \begin{lstlisting}[style=terminalstyle]
+npm install
+    \end{lstlisting}
+
+    \item Konfigurasi variabel lingkungan: salin file \texttt{.env.example} menjadi \texttt{.env} dan atur sesuai kebutuhan, termasuk konfigurasi basis data dan kunci API AI (jika tersedia).
+
+    \item Setup basis data dan jalankan migrasi:
+    \begin{lstlisting}[style=terminalstyle]
+npx prisma generate
+npx prisma db push
+    \end{lstlisting}
+
+    \item Bangun dan jalankan backend:
+    \begin{lstlisting}[style=terminalstyle]
+npm run build
+npm run dev
+    \end{lstlisting}
+
+    Backend akan berjalan di \texttt{http://localhost:3001}.
+\end{enumerate}
+
+\subsection{Instalasi Frontend}
+\begin{enumerate}
+    \item Clone repositori frontend:
+    \begin{lstlisting}[style=terminalstyle]
+git clone https://github.com/muhamadabel/somnia-fe.git
+cd somnia-fe
+    \end{lstlisting}
+
+    \item Install dependencies:
+    \begin{lstlisting}[style=terminalstyle]
+npm install
+    \end{lstlisting}
+
+    \item Konfigurasi variabel lingkungan: salin file \texttt{.env.example} menjadi \texttt{.env.local}, atur \texttt{NEXT\_PUBLIC\_API\_URL} ke URL backend (misalnya \texttt{http://localhost:3001}).
+
+    \item Jalankan frontend:
+    \begin{lstlisting}[style=terminalstyle]
+npm run dev
+    \end{lstlisting}
+
+    Frontend akan berjalan di \texttt{http://localhost:3000}.
+\end{enumerate}
+
+\clearpage
+
+% ==================================================================
+% BAB 4 - PENUTUP
+% ==================================================================
+\chapter[\tocboldsection{Penutup}]{Penutup}
+
+\section{Kesimpulan}
+Aplikasi Somnia telah berhasil dikembangkan sebagai platform penganalisis jurnal mimpi berbasis kecerdasan buatan yang komprehensif. Dengan mengintegrasikan kemampuan AI dalam analisis emosi, deteksi simbol, dan generasi visual, Somnia memberikan pengalaman yang mendalam dan personal bagi pengguna dalam memahami mimpi mereka. Beberapa pencapaian utama dari pengembangan ini meliputi:
+
+\begin{enumerate}
+    \item Implementasi analisis mimpi otomatis dengan dukungan multi-provider AI (\textit{Gemini}, \textit{Claude}, dan \textit{Pollinations}) serta mesin offline berbasis \textit{lexicon}.
+    \item Antarmuka pengguna yang intuitif dan responsif menggunakan \textit{Next.js}, \textit{TypeScript}, dan \textit{Tailwind CSS}.
+    \item Fitur pelacakan tren emosi yang membantu pengguna mengidentifikasi pola emosional jangka panjang mereka.
+    \item Generasi seni visual AI yang memberikan representasi visual unik untuk setiap mimpi.
+    \item Pelaporan kesejahteraan otomatis yang memberikan wawasan holistik tentang kondisi emosional pengguna.
+    \item Komunitas anonim yang aman dengan mekanisme moderasi konten dan pendeteksi pola negatif untuk kesejahteraan pengguna.
+\end{enumerate}
+
+\section{Rencana Pengembangan}
+Untuk pengembangan lebih lanjut, beberapa rencana yang telah diidentifikasi meliputi:
+
+\begin{enumerate}
+    \item \textbf{Pengembangan Aplikasi Mobile:} Mengembangkan versi \textit{mobile application} (iOS dan Android) menggunakan \textit{React Native} agar pengguna dapat mencatat mimpi dengan lebih mudah kapan saja dan di mana saja.
+    \item \textbf{Peningkatan Akurasi Analisis AI:} Mengimplementasikan model bahasa yang lebih canggih dan melakukan pelatihan tambahan menggunakan kumpulan data mimpi dalam bahasa Indonesia untuk meningkatkan akurasi analisis.
+    \item \textbf{Integrasi dengan Perangkat Wearable:} Mengintegrasikan data dari perangkat wearable (seperti smartwatch) untuk mendapatkan informasi kualitas tidur yang lebih akurat sebagai konteks tambahan untuk analisis mimpi.
+    \item \textbf{Fitur Kolaborasi dengan Terapis:} Menambahkan fitur yang memungkinkan pengguna untuk membagikan laporan kesejahteraan kepada terapis atau konselor sebagai alat bantu dalam proses terapi.
+    \item \textbf{Dukungan Multi-bahasa:} Mengembangkan dukungan untuk bahasa-bahasa lain selain bahasa Indonesia untuk menjangkau audiens yang lebih luas.
+    \item \textbf{Analisis Prediktif:} Mengembangkan kemampuan untuk memberikan rekomendasi dan wawasan prediktif berdasarkan pola mimpi dan emosi pengguna dalam jangka waktu panjang.
+\end{enumerate}
+
+\clearpage
+\addcontentsline{toc}{chapter}{Daftar Pustaka}
+\renewcommand{\bibname}{Daftar Pustaka}
+\begin{thebibliography}{99}
+
+\bibitem{ryff_1989} Ryff, C. D. (1989). Happiness is everything, or is it? Explorations on the meaning of psychological well-being. \textit{Journal of Personality and Social Psychology}, 57(6), 1069--1081. \url{https://doi.org/10.1037/0022-3514.57.6.1069}
+
+\bibitem{sutton_2016} Sutton, A. (2016). Measuring the Effects of Self-Awareness: Construction of the Self-Awareness Outcomes Questionnaire. \textit{Europe's Journal of Psychology}, 12(4), 645--658. \url{https://doi.org/10.5964/ejop.v12i4.1178}
+
+\bibitem{fip_unesa_2025} web fip unesa. (2025). \textit{Manfaat Journaling untuk Kesehatan Mental dan Emosi}. [Online]. Tersedia: \url{https://pgsd.fip.unesa.ac.id/post/manfaat-journaling-untuk-kesehatan-mental-dan-emosi}. [Diakses: Juli 2026].
+
+\bibitem{eichenlaub_2018} Eichenlaub, J. B., van Rijn, E., Gaskell, M. G., Lewis, P. A., Maby, E., Malinowski, J. E., Walker, M. P., Boy, F., \& Blagrove, M. (2018). Incorporation of recent waking-life experiences in dreams correlates with frontal theta activity in REM sleep. \textit{Social Cognitive and Affective Neuroscience}, 13(6), 637--647. \url{https://doi.org/10.1093/scan/nsy041}
+
+\bibitem{weinstein_2018} Weinstein, N., Campbell, R., \& Vansteenkiste, M. (2018). Linking psychological need experiences to daily and recurring dreams. \textit{Motivation and Emotion}, 42(1), 50--63. \url{https://doi.org/10.1007/s11031-017-9656-0}
+
+\bibitem{khodarahimi_2009} Khodarahimi, S. (2009). Dreams in Jungian Psychology: The use of Dreams as an Instrument For Research, Diagnosis and Treatment of Social Phobia. \textit{The Malaysian Journal of Medical Sciences}, 16(4), 42--49. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC3216128/}
+
+\bibitem{hsu_wu_2015} Hsu, Y. L., \& Wu, F. G. (2015). Dream journal design for creative inspiration recording. \textit{Procedia Manufacturing}, 3, 6321--6328. \url{https://doi.org/10.1016/j.promfg.2015.07.950}
+
+\bibitem{sleep_foundation_dream_journal} Sleep Foundation. (2024). \textit{What Is a Dream Journal Used For?}. [Online]. Tersedia: \url{https://www.sleepfoundation.org/dreams/dream-journal}. [Diakses: Juli 2026].
+
+\bibitem{mathur_sethi_2025} Mathur, M. \& Sethi, S. (2025). Exploring the influence of dream content, affect and psychological well-being among young adults. \textit{International Journal of Applied Research}, 11(5), 124--131. \url{https://www.allresearchjournal.com/archives/2025/vol11issue5/PartB/11-5-16-540.pdf}
+
+\bibitem{nextjs_docs} Vercel, \textit{Next.js Documentation}. [Online]. Tersedia: \url{https://nextjs.org/docs}. [Diakses: Juli 2026].
+
+\bibitem{prisma_docs} Prisma, \textit{Prisma Documentation}. [Online]. Tersedia: \url{https://www.prisma.io/docs}. [Diakses: Juli 2026].
+
+\bibitem{tailwind_docs} Tailwind Labs, \textit{Tailwind CSS Documentation}. [Online]. Tersedia: \url{https://tailwindcss.com/docs}. [Diakses: Juli 2026].
+
+\bibitem{pollinations_docs} Pollinations AI, \textit{Pollinations API Documentation}. [Online]. Tersedia: \url{https://pollinations.ai}. [Diakses: Juli 2026].
+
+\end{thebibliography}
+
+\clearpage
+
+% ==================================================================
+% LAMPIRAN
+% ==================================================================
+\chapter*{Lampiran}
+\addcontentsline{toc}{chapter}{Lampiran}
+
+\section*{Tautan Repositori Kode}
+\addcontentsline{toc}{section}{Tautan Repositori Kode}
+\begin{itemize}
+    \item \textbf{Frontend (somnia-fe):} \url{https://github.com/muhamadabel/somnia-fe}
+    \item \textbf{Backend (somnia-api):} \url{https://github.com/januarsyah901/somnia-api.git}
+\end{itemize}
+
+\section*{Tautan Live Demo / Production Deployment}
+\addcontentsline{toc}{section}{Tautan Live Demo / Production Deployment}
+\begin{itemize}
+    \item \textbf{Frontend (Live Demo):} \url{https://www.somnia.page/}
+    \item \textbf{Backend API:} \url{https://be-somnia.hallojanu.xyz}
+\end{itemize}
+
+
+
+\end{document}
