@@ -1,25 +1,29 @@
-# Docs CrowdPark
+# Docs CrowdPark AI
 
-Documentation for the CrowdPark project.
+Dokumentasi proyek **CrowdPark AI** (*Predictive Parking Advisor for Mass Transit Hubs*) untuk **MAPID WebGIS Competition 2026 - Mass Transportation Edition** oleh Tim **KURAKURANINJA** (Universitas Gadjah Mada).
 
-## Structure
+## Struktur Dokumen
 
-- `concept.md`: Main concept document.
-- `porposal/`: Proposal documents (note: directory name is 'porposal', likely a typo for 'proposal').
+- `concept.md`: Dokumen konsep utama arsitektur dan ide produk WebGIS.
+- `porposal/`: Berkas proposal resmi kompetisi:
+  - `proposal.tex`: Source code LaTeX proposal (15 halaman, standar A4, Times New Roman, struktur resmi Bab I-V + Lampiran).
+  - `proposal.pdf`: Dokumen PDF proposal hasil kompilasi LaTeX (`pdflatex`).
+  - `proposal.md`: Versi markdown dari dokumen proposal.
 
-## Files in porposal/
+## Anggota Tim KURAKURANINJA
 
-- `bab1.md`: Chapter 1 of the proposal.
-- `bab3.1.md`: Chapter 3.1 of the proposal.
-- `logo.png`: Project logo.
-- `proposal.tex`: LaTeX source for the proposal.
-- `proposal.pdf`: Compiled PDF of the proposal.
-- Other auxiliary files from LaTeX compilation.
+1. Januarsyah Akbar (`januarsyahakbar791@gmail.com`)
+2. Muhammad Fatih Al Fawwaz (`fatihfwz87@gmail.com`)
+3. Nasauramecca Nour Haqqanshah Shodiqin (`nasauramecca@gmail.com`)
+4. Muhammad Abel Abhinaya Riananto (`muhamadabelugm@gmail.com`)
+5. Naila Zidna Ilma (`nailazidnailma@mail.ugm.ac.id`)
 
-## Usage
+## Cara Build Proposal PDF
 
-This repository is for documentation purposes. Clone and explore the markdown and LaTeX files.
+Untuk melakukan kompilasi berkas LaTeX proposal:
 
-## License
-
-[Specify license if applicable]
+```bash
+cd docs/porposal
+pdflatex -interaction=nonstopmode proposal.tex
+pdflatex -interaction=nonstopmode proposal.tex
+```

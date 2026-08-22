@@ -11,13 +11,18 @@
 \usepackage{fancyhdr}
 \usepackage{tocloft}
 \usepackage{bookmark}
-\usepackage{mathptmx}
+\usepackage{times}
+\renewcommand{\ttdefault}{cmtt}
 \usepackage{amsmath}
+\usepackage{array}
+\usepackage{enumitem}
 
-\geometry{left=3cm, right=2.5cm, top=2cm, bottom=2.5cm}
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
 \sloppy
 
-\usepackage{array}
+\setlist{itemsep=1pt, topsep=1.5pt, parsep=0pt, partopsep=0pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
 
 \definecolor{codegreen}{rgb}{0,0.6,0}
 \definecolor{codegray}{rgb}{0.5,0.5,0.5}
@@ -46,71 +51,17 @@
     breakautoindent=false
 }
 
-\lstdefinestyle{htmlstyle}{
-    style=commonstyle,
-    language=HTML,
-    commentstyle=\color{codegreen},
-    keywordstyle=\color{codepurple},
-    stringstyle=\color{codegreen},
-    basicstyle=\ttfamily\scriptsize
-}
-
-\lstdefinestyle{cssstyle}{
-    style=commonstyle,
-    commentstyle=\color{codegreen},
-    keywordstyle=\color{darkblue},
-    stringstyle=\color{codepurple},
-    emph={color, background, font, margin, padding, border, display, position, width, height},
-    emphstyle=\color{darkblue},
-    basicstyle=\ttfamily\scriptsize
-}
-
-\lstdefinestyle{pythonstyle}{
-    style=commonstyle,
-    language=Python,
-    commentstyle=\color{codegreen},
-    keywordstyle=\color{darkblue},
-    stringstyle=\color{codepurple},
-    emph={import,from,class,def,for,while,if,else,elif,try,except,finally},
-    emphstyle=\color{darkblue}
-}
-
-\lstdefinestyle{sqlstyle}{
-    style=commonstyle,
-    language=SQL,
-    commentstyle=\color{codegreen},
-    keywordstyle=\color{darkblue},
-    stringstyle=\color{codepurple},
-    emph={SELECT,FROM,WHERE,INSERT,UPDATE,DELETE,CREATE,DROP},
-    emphstyle=\color{darkblue}
-}
-
-\lstdefinestyle{javascriptstyle}{
-    style=commonstyle,
-    language=JavaScript,
-    commentstyle=\color{codegreen},
-    keywordstyle=\color{darkblue},
-    stringstyle=\color{codepurple},
-    emph={function,var,let,const,return,if,for,while,do,else,switch,case},
-    emphstyle=\color{darkblue}
-}
-
 \lstdefinestyle{terminalstyle}{
-    style=commonstyle,
-    basicstyle=\ttfamily\small,
-    language={},
-    columns=fixed,
-    breaklines=false
+    backgroundcolor=\color{backcolour},
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=false,
+    frame=single,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\tiny\color{codegray},
+    keepspaces=true,
+    columns=fixed
 }
-
-\newcommand{\customfbox}[1]{%
-  \setlength{\fboxsep}{0pt}%
-  \setlength{\fboxrule}{0.5pt}%
-  \fcolorbox{black}{white}{#1}%
-}
-
-\renewcommand{\figurename}{Gambar}
-\renewcommand{\thefigure}{\arabic{figure}}
 
 \hypersetup{
     colorlinks=true,
@@ -118,7 +69,7 @@
     filecolor=black,
     urlcolor=black,
     citecolor=black,
-    pdftitle={Proposal CrowdPark AI},
+    pdftitle={Proposal Ide WebGIS - CrowdPark AI},
     pdfpagemode=FullScreen,
     breaklinks=true
 }
@@ -134,36 +85,52 @@
     \renewcommand{\headrulewidth}{0pt}
 }
 
-\renewcommand{\contentsname}{Daftar Isi}
-\renewcommand{\listfigurename}{Daftar Gambar}
 \renewcommand{\bibname}{Daftar Pustaka}
-
 \renewcommand{\thechapter}{\Roman{chapter}}
 \renewcommand{\chaptername}{BAB}
 
 \renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thetable}{\Roman{chapter}.\arabic{table}}
 
 \setcounter{secnumdepth}{3}
-\setcounter{tocdepth}{1}
+\setcounter{tocdepth}{2}
 
 \usepackage{titlesec}
 \titleformat{\chapter}[display]
   {\normalfont\fontsize{14}{16}\selectfont\bfseries\centering}
   {\chaptername\ \thechapter}
-  {1em}
+  {0.2em}
+  {}
+
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\fontsize{14}{16}\selectfont\bfseries\centering}
+  {}
+  {0em}
   {}
 
 \titleformat{\section}
   {\normalfont\fontsize{12}{14}\bfseries}
   {\thesection}
-  {1em}
+  {0.5em}
   {}
 
 \titleformat{\subsection}
   {\normalfont\fontsize{12}{14}\bfseries}
   {\thesubsection}
-  {1em}
+  {0.5em}
+  {}
+
+\titleformat{name=\subsection,numberless}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {}
+  {0em}
+  {}
+
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesubsubsection}
+  {0.5em}
   {}
 
 \titleformat{name=\subsubsection,numberless}
@@ -172,106 +139,89 @@
   {0em}
   {}
 
-\renewcommand{\cftchapdotsep}{\cftdotsep}
-\renewcommand{\cftchapleader}{\cftdotfill{\cftchapdotsep}}
-\setlength{\cftchapindent}{0em}
-\setlength{\cftsecindent}{2em}
-\setlength{\cftsubsecindent}{4em}
-\setlength{\cftchapnumwidth}{4em}
-\setlength{\cftsecnumwidth}{2.5em}
-\setlength{\cftsubsecnumwidth}{3.2em}
-\renewcommand{\cftchappresnum}{BAB }
-\renewcommand{\cftchapaftersnum}{}
-\setlength{\cftbeforechapskip}{0.5em}
-\setlength{\cftfignumwidth}{5em}
-\makeatletter
-\let\orig@l@figure\l@figure
-\let\orig@numberline\numberline
-\renewcommand{\l@figure}[2]{%
-  \begingroup
-    \renewcommand{\numberline}[1]{\orig@numberline{Gambar ##1}}%
-    \orig@l@figure{#1}{#2}%
-  \endgroup}
-\makeatother
-
-\newcommand{\tocboldsection}[1]{%
-  #1
-}
+\titlespacing*{\chapter}{0pt}{0pt}{0.8em}
+\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{0.8em}
+\titlespacing*{\section}{0pt}{0.5em}{0.2em}
+\titlespacing*{\subsection}{0pt}{0.35em}{0.15em}
 
 \begin{document}
-\newgeometry{left=3cm, right=2.5cm, top=2cm, bottom=2cm}
+
+% ==================================================================
+% HALAMAN JUDUL
+% ==================================================================
 \begin{titlingpage}
 \begin{center}
 
-\vspace*{0.5cm}
+\vspace*{0.2cm}
 
-{\fontsize{14}{16}\selectfont \textbf{MAPID WEBGIS COMPETITION 2026}} \\[0.3cm]
-{\fontsize{12}{14}\selectfont \textbf{MASS TRANSPORTATION EDITION}} \\[0.3cm]
-{\fontsize{12}{14}\selectfont \textbf{DOKUMEN PROPOSAL PENGEMBANGAN APLIKASI}} \\[1.2cm]
+{\fontsize{14}{16}\selectfont \textbf{MAPID WEBGIS COMPETITION 2026}} \par
+\vspace{0.25cm}
+{\fontsize{12}{14}\selectfont \textbf{MASS TRANSPORTATION EDITION}} \par
+\vspace{0.25cm}
+{\fontsize{12}{14}\selectfont \textbf{DOKUMEN PROPOSAL IDE WEBGIS}} \par
+\vspace{1.8cm}
 
-\includegraphics[width=3cm,height=3cm,keepaspectratio]{logo.png} \\[1.0cm]
+{\fontsize{16}{19}\selectfont \textbf{CROWDPARK AI}} \par
+\vspace{0.3cm}
+{\fontsize{12}{14}\selectfont \textbf{Predictive Parking Advisor for Mass Transit Hubs}} \par
+\vspace{0.2cm}
+{\fontsize{12}{14}\selectfont \textbf{WebGIS untuk Memperkirakan Ketersediaan Parkir di Sekitar}} \par
+\vspace{0.2cm}
+{\fontsize{12}{14}\selectfont \textbf{Simpul Transportasi Massal}} \par
+\vspace{1.5cm}
 
-{\fontsize{15}{18}\selectfont \textbf{CROWDPARK AI}} \\[0.3cm]
-{\fontsize{12}{14}\selectfont \textbf{Predictive Parking Advisor for Mass Transit Hubs}} \\[0.2cm]
-{\fontsize{12}{14}\selectfont \textbf{WebGIS untuk Memperkirakan Ketersediaan Parkir di Sekitar}} \\[0.2cm]
-{\fontsize{12}{14}\selectfont \textbf{Simpul Transportasi Massal}} \\[1.0cm]
+{\fontsize{11}{13}\selectfont \textbf{Disusun Oleh:}} \par
+\vspace{0.25cm}
+{\fontsize{11}{13}\selectfont \textbf{Kelompok: KURAKURANINJA}} \par
+\vspace{0.35cm}
 
-{\fontsize{11}{13}\selectfont \textbf{Disusun Oleh:}} \\[0.4cm]
-{\fontsize{11}{13}\selectfont \textbf{Kelompok: CrowdPark}} \\[0.3cm]
-\begin{tabular}{c}
-    {\fontsize{11}{13}\selectfont \textbf{Januarsyah Akbar}} \\
-    {\fontsize{11}{13}\selectfont \textbf{Muhammad Fatih Al Fawwaz}} \\
-    {\fontsize{11}{13}\selectfont \textbf{Nasauramecca Nour Haqqanshah Shodiqin}} \\
-    {\fontsize{11}{13}\selectfont \textbf{Muhammad Abel Abhinaya Riananto}} \\
-    {\fontsize{11}{13}\selectfont \textbf{Naila Zidna Ilma}}
-\end{tabular} \\[1.0cm]
+\begin{tabular}{|p{4.2cm}|p{6.4cm}|p{2.6cm}|}
+\hline
+\textbf{Nama} & \textbf{Email} & \textbf{No. WA} \\ \hline
+Januarsyah Akbar & \texttt{januarsyahakbar791@gmail.com} & +62 813-4900-3626 \\ \hline
+Muhammad Fatih Al Fawwaz & \texttt{fatihfwz87@gmail.com} & +62 813-3335-0504 \\ \hline
+Nasauramecca Nour Haqqanshah Shodiqin & \texttt{nasauramecca@gmail.com} & +62 823-3277-7948 \\ \hline
+Muhammad Abel Abhinaya Riananto & \texttt{muhamadabelugm@gmail.com} & +62 881-3798-385 \\ \hline
+Naila Zidna Ilma & \texttt{nailazidnailma@mail.ugm.ac.id} & +62 812-3174-4766 \\ \hline
+\end{tabular} \par
+\vspace{1.5cm}
 
-{\fontsize{11}{13}\selectfont \textbf{UNIVERSITAS GADJAH MADA}} \\[0.2cm]
-{\fontsize{11}{13}\selectfont \textbf{Yogyakarta}} \\[0.2cm]
+{\fontsize{11}{13}\selectfont \textbf{Asal Institusi Pendidikan:}} \par
+\vspace{0.2cm}
+{\fontsize{11}{13}\selectfont \textbf{UNIVERSITAS GADJAH MADA}} \par
+\vspace{0.2cm}
+{\fontsize{11}{13}\selectfont \textbf{Yogyakarta}} \par
+\vspace{0.2cm}
 {\fontsize{11}{13}\selectfont \textbf{2026}}
 
 \end{center}
 \end{titlingpage}
-\restoregeometry
-
-\clearpage
-\pagenumbering{roman}
-\setcounter{page}{1}
-\thispagestyle{empty}
 
 % ==================================================================
 % RINGKASAN EKSEKUTIF
 % ==================================================================
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+
 \chapter*{Ringkasan Eksekutif}
-\addcontentsline{toc}{chapter}{Ringkasan Eksekutif}
 
 Pengguna transportasi massal yang membawa kendaraan pribadi sering tidak mengetahui apakah area parkir di stasiun masih tersedia ketika mereka tiba. Ketidakpastian ini membuat pengguna berputar mencari tempat parkir, terlambat melanjutkan perjalanan, atau memarkir kendaraan di lokasi yang tidak semestinya. Informasi lokasi parkir yang tersedia saat ini juga umumnya bersifat statis dan tidak menunjukkan pola keterisian menurut jam dan hari.
 
 CrowdPark AI diusulkan sebagai WebGIS yang membantu pengguna merencanakan parkir sebelum menuju stasiun. Peta menampilkan lokasi parkir, kapasitas, status pembaruan terakhir, estimasi keterisian pada waktu kedatangan, jarak berjalan kaki menuju pintu masuk stasiun, dan alternatif yang masih memungkinkan untuk digunakan. Tahap awal pengembangan difokuskan pada beberapa stasiun studi kasus agar kebutuhan data dan akurasi analisis dapat diuji dalam waktu kompetisi.
 
-Sumber utama sistem adalah data kapasitas dari pengelola parkir, catatan kendaraan masuk dan keluar atau sensor pada lokasi yang memilikinya, serta survei lapangan melalui MAPID Apps. Community Maps digunakan sebagai data aktivitas berbasis lokasi dan dokumentasi pendukung. Menu Go digunakan secara terbatas untuk menunjukkan fasilitas kuliner di sekitar stasiun dan kondisi keramaian yang tercatat saat pendataan. Data tersebut tidak diperlakukan sebagai transaksi atau pelacakan mobilitas pengguna secara waktu nyata.
+Dataset yang digunakan mengikuti ketentuan panitia: data kapasitas dari pengelola parkir, catatan kendaraan masuk-keluar atau sensor pada lokasi yang memilikinya, serta survei lapangan melalui MAPID Apps (Survey Activities). Community Maps digunakan sebagai data aktivitas berbasis lokasi dan dokumentasi pendukung, sedangkan Menu Go digunakan secara terbatas untuk menunjukkan fasilitas kuliner di sekitar stasiun dan kondisi keramaian yang tercatat saat pendataan. Data tersebut tidak diperlakukan sebagai transaksi atau pelacakan mobilitas pengguna secara waktu nyata. Estimasi keterisian disusun dari rasio kendaraan terparkir terhadap kapasitas total pada lokasi, hari, dan jam yang sama, lalu dibaca melalui panel AI Insight yang merangkum kondisi parkir, membandingkan pilihan, dan memberi rekomendasi tanpa mengubah angka hasil analisis.
 
-Estimasi keterisian disusun dari rasio kendaraan terparkir terhadap kapasitas total pada lokasi, hari, dan jam yang sama. Sistem membandingkan pola tersebut dengan status terbaru yang tersedia. Metode estimasi akan dipilih setelah jumlah dan kualitas data diketahui, sehingga proposal ini tidak mengunci penggunaan algoritma tertentu sebelum data terkumpul. Jika suatu lokasi memiliki integrasi sistem parkir atau sensor, WebGIS dapat menampilkan status yang lebih mutakhir. Lokasi tanpa integrasi menampilkan waktu pembaruan agar pengguna memahami keterbatasan informasinya.
+Dampak potensial yang disasar adalah berkurangnya ketidakpastian parkir bagi komuter, kemudahan bagi pengelola untuk membaca pola permintaan pada area parkir stasiun, serta tersedianya data awal bagi Dinas Perhubungan untuk mengevaluasi kapasitas dan kebutuhan integrasi data yang lebih lengkap. Hasil MVP dirancang sebagai dasar yang dapat diuji dan diperluas pada tahap pengembangan berikutnya.
 
-Komponen AI hadir melalui panel AI Insight di dalam WebGIS. Panel ini membaca hasil analisis yang telah terstruktur, lalu merangkum kondisi parkir, membandingkan beberapa pilihan, dan memberi rekomendasi berdasarkan waktu kedatangan pengguna. Dengan alur ini, AI tidak menebak jumlah kendaraan dari foto. Setiap jawaban tetap merujuk pada data kapasitas, estimasi keterisian, jarak, tarif, serta waktu pembaruan yang ditampilkan pada peta.
-
-CrowdPark AI ditujukan untuk mengurangi ketidakpastian parkir dan membantu pengelola membaca pola permintaan pada area parkir stasiun. Hasil MVP dapat menjadi dasar evaluasi kapasitas, jam sibuk, dan kebutuhan integrasi data yang lebih lengkap pada tahap berikutnya.
-
+% ==================================================================
+% BAB 1 - LATAR BELAKANG MASALAH
+% ==================================================================
 \clearpage
-\setcounter{page}{2}
-\addcontentsline{toc}{chapter}{Daftar Isi}
-\tableofcontents
-\clearpage
-
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
-% ==================================================================
-% BAB 1 - PENDAHULUAN
-% ==================================================================
-\chapter[\tocboldsection{Pendahuluan}]{Pendahuluan}
-
-\section{Latar Belakang}
+\chapter{Latar Belakang Masalah}
 
 Fasilitas \textit{park-and-ride} membantu masyarakat menggabungkan kendaraan pribadi dengan transportasi massal. Pengguna dapat memarkir kendaraan di sekitar stasiun, kemudian melanjutkan perjalanan dengan kereta atau moda angkutan umum lain. Namun, manfaat tersebut berkurang ketika pengguna tidak mengetahui kondisi parkir sebelum berangkat.
 
@@ -279,9 +229,9 @@ Area parkir di stasiun memiliki pola permintaan yang berubah menurut waktu. Pada
 
 Ketika parkir tujuan penuh, pengemudi harus mencari lokasi lain. Proses pencarian tersebut menambah waktu perjalanan, konsumsi bahan bakar, dan pergerakan kendaraan di sekitar stasiun. Kajian Shoup menyebut aktivitas kendaraan yang berputar mencari parkir sebagai \textit{cruising for parking} dan menunjukkan kaitannya dengan kemacetan lokal \cite{shoup_2006}.
 
-WebGIS dapat menghubungkan informasi lokasi dengan kapasitas dan pola waktu. Dalam CrowdPark AI, peta menjadi ruang utama untuk melihat sebaran parkir, kondisi terbaru, estimasi pada jam kedatangan, dan jarak berjalan kaki ke stasiun. AI membantu menerjemahkan hasil analisis tersebut menjadi penjelasan dan rekomendasi yang mudah dipahami.
+Masalah ini berada tepat di titik temu transportasi massal dan parkir sebagai simpul antar-moda: kegagalan menyediakan informasi parkir yang andal di sekitar stasiun membuat sebagian orang mengurungkan niat menggunakan kereta atau angkutan umum karena kepastian akhir perjalanan mereka bergantung pada kendaraan pribadi. Dengan kata lain, ketidakpastian parkir di ujung rantai perjalanan ikut menentukan seberapa menarik transportasi massal sebagai pilihan sehari-hari --- inilah yang menjadikan persoalan ini relevan dengan tema Mass Transportation Edition pada kompetisi ini.
 
-Proposal ini membatasi MVP pada parkir yang dapat diverifikasi melalui pengelola, data sistem parkir, atau survei lapangan. Fokus tersebut memungkinkan tim menguji kualitas estimasi dan pengalaman pengguna sebelum memperluas cakupan lokasi.
+WebGIS dapat menghubungkan informasi lokasi dengan kapasitas dan pola waktu. Dalam CrowdPark AI, peta menjadi ruang utama untuk melihat sebaran parkir, kondisi terbaru, estimasi pada jam kedatangan, dan jarak berjalan kaki ke stasiun. AI membantu menerjemahkan hasil analisis tersebut menjadi penjelasan dan rekomendasi yang mudah dipahami.
 
 \section{Rumusan Masalah}
 
@@ -292,39 +242,30 @@ Proposal ini membatasi MVP pada parkir yang dapat diverifikasi melalui pengelola
     \item Bagaimana menggunakan AI untuk menjelaskan hasil analisis dan membandingkan pilihan parkir tanpa menghasilkan rekomendasi yang tidak didukung data?
 \end{enumerate}
 
-\section{Tujuan}
+Proposal ini membatasi MVP pada parkir yang dapat diverifikasi melalui pengelola, data sistem parkir, atau survei lapangan. Fokus tersebut memungkinkan tim menguji kualitas estimasi dan pengalaman pengguna sebelum memperluas cakupan lokasi.
 
-\begin{enumerate}
-    \item Mengembangkan WebGIS yang memetakan area parkir di sekitar stasiun studi kasus.
-    \item Mengumpulkan data kapasitas dan sampel keterisian melalui sumber pengelola serta survei lapangan menggunakan MAPID Apps.
-    \item Menyusun profil keterisian menurut lokasi, jenis hari, dan jam sebagai dasar estimasi waktu kedatangan.
-    \item Menyediakan peta interaktif, filter waktu, informasi sumber data, dan waktu pembaruan.
-    \item Menyediakan AI Insight yang dapat merangkum kondisi dan membandingkan alternatif berdasarkan hasil analisis.
-\end{enumerate}
-
-\section{Manfaat}
-
-\begin{itemize}
-    \item Pengguna dapat memperkirakan kondisi parkir sebelum berangkat dan menyiapkan alternatif.
-    \item Pengelola dapat melihat periode dengan permintaan tinggi serta selisih antara kapasitas dan penggunaan.
-    \item Dinas Perhubungan dapat menggunakan hasil pemetaan sebagai informasi awal untuk mengevaluasi kebutuhan parkir dan pergerakan kendaraan di sekitar stasiun.
-    \item Tim pengembang memperoleh dasar data untuk menilai apakah integrasi sensor atau sistem parkir diperlukan pada tahap lanjutan.
-\end{itemize}
-
+% ==================================================================
+% BAB 2 - SOLUSI YANG DIUSULKAN
+% ==================================================================
 \clearpage
+\chapter{Solusi yang Diusulkan}
 
-% ==================================================================
-% BAB 2 - SOLUSI WEBGIS YANG DIUSULKAN
-% ==================================================================
-\chapter[\tocboldsection{Solusi WebGIS yang Diusulkan}]{Solusi WebGIS yang Diusulkan}
+\section{Deskripsi Solusi dan Masalah yang Diselesaikan}
 
-\section{Konsep Solusi}
+CrowdPark AI adalah WebGIS pendukung keputusan untuk parkir di sekitar simpul transportasi massal. Pengguna memilih stasiun dan waktu kedatangan; sistem kemudian menampilkan lokasi parkir yang terdata, estimasi keterisian, jarak berjalan kaki, tarif jika tersedia, serta waktu pembaruan terakhir --- menjawab langsung pertanyaan yang dibiarkan kosong oleh peta lokasi biasa.
 
-CrowdPark AI adalah WebGIS pendukung keputusan untuk parkir di sekitar simpul transportasi massal. Pengguna memilih stasiun dan waktu kedatangan. Sistem kemudian menampilkan lokasi parkir yang terdata, estimasi keterisian, jarak berjalan kaki, tarif jika tersedia, serta waktu pembaruan terakhir.
+Secara konkret, solusi ini dibangun untuk:
+\begin{enumerate}
+    \item memetakan area parkir di sekitar stasiun studi kasus ke dalam WebGIS interaktif;
+    \item mengumpulkan data kapasitas dan sampel keterisian melalui sumber pengelola serta survei lapangan menggunakan MAPID Apps;
+    \item menyusun profil keterisian menurut lokasi, jenis hari, dan jam sebagai dasar estimasi waktu kedatangan;
+    \item menyediakan peta interaktif, filter waktu, informasi sumber data, dan waktu pembaruan; dan
+    \item menyediakan AI Insight yang merangkum kondisi dan membandingkan alternatif berdasarkan hasil analisis.
+\end{enumerate}
 
 MVP difokuskan pada beberapa stasiun yang dapat dijangkau tim untuk survei. Pembatasan wilayah membuat proses pengumpulan data, validasi, dan evaluasi hasil lebih masuk akal selama kompetisi. Setelah alurnya terbukti, lokasi lain dapat ditambahkan dengan struktur data yang sama.
 
-\section{Data yang Digunakan}
+\section{Sumber Data dan Cara Visualisasi dalam WebGIS}
 
 \subsection{Data dari Ekosistem MAPID}
 
@@ -353,25 +294,20 @@ MVP difokuskan pada beberapa stasiun yang dapat dijangkau tim untuk survei. Pemb
 
 Setiap dataset dicantumkan bersama sumber, tanggal pengambilan, cakupan, dan batas penggunaannya. Data yang tidak tersedia tidak akan diganti dengan asumsi tersembunyi.
 
-\section{Rencana Survei Lapangan}
+Survei awal dilakukan pada setiap lokasi parkir yang masuk area studi. Tim mencatat kapasitas satu kali dan mengambil sampel keterisian pada beberapa periode, misalnya pagi, siang, dan sore. Formulir survei sekurang-kurangnya memuat identitas dan koordinat area parkir, kapasitas motor dan mobil, jumlah kendaraan terparkir saat observasi, tanggal dan jam pengamatan, tarif dan jam operasional, foto kondisi, catatan akses berjalan kaki, serta sumber data dan nama petugas survei. Data dari pengelola dibandingkan dengan hasil observasi pada waktu yang sama jika memungkinkan; perbedaan dicatat sebagai bahan evaluasi, bukan disembunyikan.
 
-Survei awal dilakukan pada setiap lokasi parkir yang masuk area studi. Tim mencatat kapasitas satu kali dan mengambil sampel keterisian pada beberapa periode, misalnya pagi, siang, dan sore. Waktu survei disesuaikan dengan sumber daya tim dan arahan panitia setelah tahap kurasi.
+\subsection{Cara Visualisasi dalam WebGIS}
 
-Formulir survei sekurang-kurangnya memuat:
-\begin{itemize}
-    \item identitas dan koordinat area parkir;
-    \item kapasitas motor dan mobil;
-    \item jumlah kendaraan terparkir saat observasi;
-    \item tanggal dan jam pengamatan;
-    \item tarif dan jam operasional;
-    \item foto kondisi;
-    \item catatan akses berjalan kaki; dan
-    \item sumber data serta nama petugas survei.
-\end{itemize}
+Seluruh dataset di atas divisualisasikan melalui peta interaktif berbasis MAPID MAPS dengan fitur:
+\begin{enumerate}
+    \item \textbf{Peta parkir interaktif:} mendukung zoom, pencarian stasiun, klik objek, filter jenis kendaraan, tabel lokasi, dan kontrol layer --- markers parkir diwarnai sesuai status keterisian.
+    \item \textbf{Pemilih waktu kedatangan:} pengguna memilih tanggal dan jam untuk melihat estimasi yang tersedia.
+    \item \textbf{Detail lokasi:} popup/panel yang menampilkan kapasitas, estimasi keterisian, jarak, tarif, sumber data, jumlah observasi, dan waktu pembaruan.
+    \item \textbf{Perbandingan parkir:} membandingkan beberapa lokasi dalam tabel atau kartu.
+    \item \textbf{Halaman metodologi:} menjelaskan sumber, cara pengolahan, keterbatasan, dan hasil validasi agar peta tidak ditafsirkan sebagai data waktu nyata di semua lokasi.
+\end{enumerate}
 
-Data dari pengelola dibandingkan dengan hasil observasi pada waktu yang sama jika memungkinkan. Perbedaan dicatat sebagai bahan evaluasi, bukan disembunyikan.
-
-\section{Pengolahan dan Analisis}
+\section{Metode Analisis Spasial dan Prediksi}
 
 \subsection{Rasio Keterisian}
 
@@ -381,85 +317,44 @@ Rasio keterisian menunjukkan bagian kapasitas yang sedang digunakan:
 \text{Rasio Keterisian} = \frac{\text{Jumlah Kendaraan Terparkir}}{\text{Kapasitas Total}} \times 100\%
 \]
 
-Nilai tersebut dikelompokkan menurut lokasi, jenis kendaraan, hari, dan jam. Sistem menampilkan tiga kategori agar mudah dibaca:
-\begin{itemize}
-    \item rendah, kurang dari 50 persen;
-    \item sedang, 50 sampai 79 persen; dan
-    \item tinggi, 80 persen atau lebih.
-\end{itemize}
-
-Batas kategori dapat disesuaikan setelah membandingkan hasil dengan kondisi lapangan.
+Nilai tersebut dikelompokkan menurut lokasi, jenis kendaraan, hari, dan jam, lalu ditampilkan dalam tiga kategori: rendah (kurang dari 50\%), sedang (50--79\%), dan tinggi (80\% atau lebih). Batas kategori dapat disesuaikan setelah membandingkan hasil dengan kondisi lapangan.
 
 \subsection{Estimasi Waktu Kedatangan}
 
-Untuk waktu yang dipilih pengguna, sistem mencari pola historis pada lokasi, jenis hari, dan rentang jam yang sama. Status terbaru digunakan untuk menyesuaikan hasil jika tersedia. Pada tahap awal, metode yang digunakan dapat berupa median atau rata-rata bergerak karena mudah dijelaskan dan divalidasi. Model yang lebih kompleks baru dipertimbangkan apabila jumlah data, rentang waktu, dan hasil evaluasi memang mendukung.
-
-Setiap estimasi menampilkan jumlah observasi, rentang data, dan tingkat keyakinan sederhana berdasarkan kelengkapan data. Jika datanya belum cukup, sistem menyatakan bahwa estimasi belum tersedia.
+Untuk waktu yang dipilih pengguna, sistem mencari pola historis pada lokasi, jenis hari, dan rentang jam yang sama, lalu menyesuaikannya dengan status terbaru jika tersedia. Pada tahap awal, metode yang digunakan dapat berupa median atau rata-rata bergerak karena mudah dijelaskan dan divalidasi; model yang lebih kompleks baru dipertimbangkan apabila jumlah data, rentang waktu, dan hasil evaluasi memang mendukung. Setiap estimasi menampilkan jumlah observasi, rentang data, dan tingkat keyakinan sederhana berdasarkan kelengkapan data. Jika datanya belum cukup, sistem menyatakan bahwa estimasi belum tersedia.
 
 \subsection{Analisis Jarak}
 
-Jarak dihitung mengikuti jaringan jalan atau jalur pejalan kaki dari pintu masuk parkir ke pintu masuk stasiun. Analisis ini membantu pengguna memahami konsekuensi dari memilih lokasi dengan kapasitas lebih longgar tetapi posisi lebih jauh.
+Jarak dihitung mengikuti jaringan jalan atau jalur pejalan kaki dari pintu masuk parkir ke pintu masuk stasiun (bukan jarak garis lurus). Analisis ini membantu pengguna memahami konsekuensi dari memilih lokasi dengan kapasitas lebih longgar tetapi posisi lebih jauh.
 
-\section{Skor Prioritas Parkir}
+\subsection{Skor Prioritas Parkir}
 
-Skor Prioritas Parkir digunakan untuk mengurutkan alternatif pada waktu kedatangan yang dipilih. Skor ini tidak digunakan untuk menilai kelayakan pembangunan lahan parkir baru.
+Skor Prioritas Parkir (SPP) digunakan untuk mengurutkan alternatif pada waktu kedatangan yang dipilih --- bukan untuk menilai kelayakan pembangunan lahan parkir baru.
 
 \[
 \text{SPP} = 0{,}70 \times K + 0{,}30 \times J
 \]
 
-Keterangan:
-\begin{itemize}
-    \item $K$ adalah estimasi persentase kapasitas yang masih tersedia, dinormalisasi menjadi nilai 0 sampai 100.
-    \item $J$ adalah nilai kedekatan 0 sampai 100 berdasarkan jarak berjalan kaki. Lokasi terdekat pada pilihan yang dibandingkan memperoleh nilai tertinggi.
-\end{itemize}
+Keterangan: $K$ adalah estimasi persentase kapasitas yang masih tersedia (dinormalisasi 0 sampai 100), dan $J$ adalah nilai kedekatan 0 sampai 100 berdasarkan jarak berjalan kaki, di mana lokasi terdekat pada pilihan yang dibandingkan memperoleh nilai tertinggi. Tarif dan fasilitas tetap ditampilkan sebagai atribut agar pengguna dapat mempertimbangkannya, tetapi tidak dimasukkan ke dalam skor MVP karena preferensi tarif berbeda antarpengguna dan data fasilitas belum tentu lengkap.
 
-Tarif dan informasi fasilitas tetap ditampilkan sebagai atribut agar pengguna dapat mempertimbangkannya. Keduanya tidak dimasukkan ke dalam skor MVP karena preferensi tarif berbeda antar pengguna dan data fasilitas belum tentu lengkap.
+\section{Peran AI dalam Sistem}
 
-\section{Peran AI}
+\textbf{Input.} AI Insight menerima hasil terstruktur dari lapisan analisis: estimasi keterisian, waktu pembaruan, jarak, tarif, jumlah observasi, dan Skor Prioritas Parkir untuk stasiun dan waktu yang sedang dipilih pengguna. AI tidak menerima foto mentah maupun data survei yang belum diproses.
 
-AI Insight bekerja setelah data dibersihkan dan dianalisis. Input AI terdiri atas hasil terstruktur, seperti estimasi keterisian, waktu pembaruan, jarak, tarif, jumlah observasi, dan Skor Prioritas Parkir. AI menghasilkan:
-\begin{itemize}
-    \item ringkasan kondisi parkir pada stasiun dan waktu terpilih;
-    \item perbandingan beberapa lokasi;
-    \item penjelasan alasan suatu lokasi direkomendasikan; dan
-    \item peringatan ketika data belum cukup atau sudah terlalu lama.
-\end{itemize}
+\textbf{Proses.} AI membaca hasil analisis tersebut, merangkumnya menjadi bahasa yang mudah dipahami, membandingkan beberapa lokasi, dan menyusun alasan di balik suatu rekomendasi. AI tidak mengubah angka hasil analisis --- jawaban harus selalu merujuk pada data kapasitas, estimasi keterisian, jarak, tarif, serta waktu pembaruan yang tampil di peta, sehingga jawabannya dapat diperiksa ulang oleh pengguna.
 
-AI tidak mengubah angka hasil analisis. Jawaban harus menyebut lokasi, waktu, dan data yang menjadi dasarnya. Sistem membatasi konteks AI pada data yang sedang ditampilkan, sehingga rekomendasinya dapat diperiksa kembali oleh pengguna.
+\textbf{Output.} AI menghasilkan (1) ringkasan kondisi parkir pada stasiun dan waktu terpilih, (2) perbandingan beberapa lokasi, (3) penjelasan alasan suatu lokasi direkomendasikan, dan (4) peringatan ketika data belum cukup atau sudah terlalu lama. Validasi dilakukan dengan membandingkan ringkasan AI terhadap tabel sumber menggunakan beberapa pertanyaan uji, untuk memastikan jawaban memakai angka yang benar, menyebut keterbatasan data, dan tidak mengarang lokasi atau kapasitas baru.
 
-Validasi dilakukan dengan membandingkan ringkasan AI terhadap tabel sumber. Tim menyiapkan beberapa pertanyaan uji, kemudian memeriksa apakah jawaban menggunakan angka yang benar, menyebut keterbatasan data, dan tidak membuat lokasi atau kapasitas baru.
-
-\section{Alur Sistem}
-
-\begin{enumerate}
-    \item Tim memperoleh data dasar MAPID dan menentukan stasiun studi kasus.
-    \item Data parkir dibersihkan dan diseragamkan berdasarkan lokasi, waktu, jenis kendaraan, serta sumber.
-    \item Survey Activities melengkapi dan memvalidasi kapasitas serta keterisian pada waktu sampel.
-    \item Sistem menghitung rasio keterisian, profil waktu, estimasi kedatangan, jarak berjalan kaki, dan Skor Prioritas Parkir.
-    \item Hasil analisis disimpan sebagai layer dan atribut di GEO MAPID.
-    \item WebGIS menampilkan peta, filter, grafik, waktu pembaruan, dan pilihan parkir.
-    \item AI Insight membaca hasil terstruktur dan menyusun penjelasan atau perbandingan bagi pengguna.
-\end{enumerate}
-
-\section{Fitur Utama}
-
-\begin{enumerate}
-    \item \textbf{Peta parkir interaktif:} mendukung zoom, pencarian stasiun, klik objek, filter jenis kendaraan, tabel lokasi, dan kontrol layer.
-    \item \textbf{Pemilih waktu kedatangan:} pengguna memilih tanggal dan jam untuk melihat estimasi yang tersedia.
-    \item \textbf{Detail lokasi:} menampilkan kapasitas, estimasi keterisian, jarak, tarif, sumber data, jumlah observasi, dan waktu pembaruan.
-    \item \textbf{Perbandingan parkir:} membandingkan beberapa lokasi dalam tabel atau kartu.
-    \item \textbf{AI Insight:} menjelaskan kondisi dan alasan rekomendasi berdasarkan data yang sedang dipilih.
-    \item \textbf{Halaman metodologi:} menjelaskan sumber, cara pengolahan, keterbatasan, dan hasil validasi.
-\end{enumerate}
-
-\section{Output}
+\section{Output Utama: Insight dan Rekomendasi}
 
 \begin{table}[H]
 \centering
+\small
+\renewcommand{\arraystretch}{0.9}
+\setlength{\tabcolsep}{4pt}
 \caption{Output CrowdPark AI}
 \label{tab:output}
-\begin{tabular}{|m{4.5cm}|m{3.5cm}|m{5.5cm}|}
+\begin{tabular}{|m{4.3cm}|m{3.3cm}|m{5.8cm}|}
 \hline
 \textbf{Output} & \textbf{Bentuk} & \textbf{Pengguna} \\ \hline
 Peta lokasi dan kapasitas parkir & Layer titik atau poligon & Komuter dan pengelola \\ \hline
@@ -471,87 +366,20 @@ Metadata dan kualitas data & Halaman metodologi & Pengelola, pemerintah, dan pen
 \end{tabular}
 \end{table}
 
-\clearpage
+Output-output ini dirancang agar langsung dapat dipakai untuk mengambil keputusan pada saat itu juga --- misalnya rekomendasi ``Parkir Swadaya B, 150 m, prediksi 42\% penuh'' --- bukan sekadar tampilan data mentah yang pasif.
 
-% ==================================================================
-% BAB 3 - POTENSI IMPLEMENTASI DAN MANFAAT
-% ==================================================================
-\chapter[\tocboldsection{Potensi Implementasi dan Manfaat}]{Potensi Implementasi dan Manfaat}
+\section{Integrasi Sistem End-to-End}
 
-\section{Target Pengguna}
-
-\begin{itemize}
-    \item Komuter yang membawa motor atau mobil menuju stasiun.
-    \item Pengelola parkir yang membutuhkan gambaran pola keterisian.
-    \item Pengelola stasiun dan Dinas Perhubungan yang mengevaluasi kapasitas serta akses parkir.
-\end{itemize}
-
-\section{Nilai yang Ditawarkan}
-
-Bagi komuter, CrowdPark memberi informasi untuk memilih parkir sebelum berangkat. Pengguna dapat melihat apakah sebuah rekomendasi didasarkan pada status terbaru atau pola historis.
-
-Bagi pengelola, CrowdPark merangkum data keterisian menjadi pola per jam dan hari. Informasi tersebut dapat membantu penjadwalan petugas, penyampaian informasi kepada pengguna, dan evaluasi kebutuhan integrasi sistem parkir.
-
-Bagi pemerintah, peta memberikan gambaran awal mengenai lokasi, kapasitas, keterisian, dan akses pejalan kaki.
-Data tersebut dapat mendukung survei lanjutan dan pembahasan kebijakan, tetapi tidak menggantikan kajian teknis atau legal yang diperlukan pemerintah.
-
-\section{Tahapan Implementasi}
-
-\subsection{Tahap 1: MVP Kompetisi}
-
-\begin{itemize}
-    \item memilih beberapa stasiun studi kasus;
-    \item menyusun formulir dan jadwal survei;
-    \item mengumpulkan data kapasitas serta sampel keterisian;
-    \item membangun profil okupansi dan analisis jarak;
-    \item mengembangkan peta interaktif dan AI Insight; dan
-    \item menguji hasil terhadap observasi lapangan.
-\end{itemize}
-
-\subsection{Tahap 2: Integrasi Pengelola}
-
-Jika pengelola bersedia menyediakan data, sistem dapat menerima catatan kendaraan masuk dan keluar melalui impor berkala atau API. Pada lokasi yang memiliki sensor, keluaran sensor dapat dipakai sebagai status terbaru. WebGIS tetap menampilkan sumber dan waktu pembaruan.
-
-\subsection{Tahap 3: Perluasan Wilayah}
-
-Penambahan stasiun dilakukan setelah format data, proses validasi, dan kinerja MVP terbukti. Pengembangan ke destinasi nontransit berada di luar ruang lingkup proposal awal karena pola pengguna dan kebutuhan operasionalnya dapat berbeda.
-
-\section{Dampak yang Dapat Diukur}
-
-Proposal tidak menetapkan angka penghematan atau penurunan emisi sebelum uji lapangan dilakukan. Evaluasi MVP menggunakan indikator yang dapat diukur, yaitu:
-\begin{itemize}
-    \item selisih estimasi keterisian dengan hasil observasi;
-    \item persentase lokasi yang memiliki data kapasitas terverifikasi;
-    \item persentase rekomendasi AI yang sesuai dengan tabel sumber;
-    \item waktu yang dibutuhkan pengguna untuk menemukan alternatif pada uji kegunaan; dan
-    \item jumlah pengguna uji yang memahami waktu pembaruan serta keterbatasan data.
-\end{itemize}
-
-Jika tahap uji menunjukkan bahwa rekomendasi mengurangi perjalanan mencari parkir, dampak waktu dan emisi dapat dihitung menggunakan jarak pencarian yang benar-benar tercatat.
-
-\clearpage
-
-% ==================================================================
-% BAB 4 - KELAYAKAN TEKNIS
-% ==================================================================
-\chapter[\tocboldsection{Kelayakan Teknis}]{Kelayakan Teknis}
-
-\section{Teknologi yang Digunakan}
-
-\begin{itemize}
-    \item \textbf{MAPID Apps:} pengumpulan dan dokumentasi data survei.
-    \item \textbf{GEO MAPID:} pengelolaan layer, atribut, serta hasil analisis spasial.
-    \item \textbf{MAPID MAPS:} peta dasar utama pada WebGIS.
-    \item \textbf{Aplikasi web:} antarmuka responsif untuk peta, filter, grafik, perbandingan, dan AI Insight.
-    \item \textbf{Basis data:} penyimpanan lokasi, waktu observasi, kapasitas, keterisian, jarak, dan metadata.
-    \item \textbf{Layanan AI:} penyusunan ringkasan serta rekomendasi dari hasil analisis terstruktur.
-\end{itemize}
-
-Pemilihan kerangka aplikasi dan penyedia model AI dilakukan pada tahap pengembangan dengan mempertimbangkan dokumentasi MAPID, kemampuan tim, biaya, dan kemudahan publikasi.
-
-\section{Arsitektur Sistem}
-
-Arsitektur MVP menggunakan alur sederhana agar dapat dibangun dan diperiksa selama kompetisi.
+Alur sistem menghubungkan seluruh komponen di atas menjadi satu rangkaian:
+\begin{enumerate}
+    \item Tim memperoleh data dasar MAPID dan menentukan stasiun studi kasus.
+    \item Data parkir dibersihkan dan diseragamkan berdasarkan lokasi, waktu, jenis kendaraan, serta sumber.
+    \item Survey Activities melengkapi dan memvalidasi kapasitas serta keterisian pada waktu sampel.
+    \item Sistem menghitung rasio keterisian, profil waktu, estimasi kedatangan, jarak berjalan kaki, dan Skor Prioritas Parkir.
+    \item Hasil analisis disimpan sebagai layer dan atribut di GEO MAPID.
+    \item WebGIS menampilkan peta, filter, grafik, waktu pembaruan, dan pilihan parkir.
+    \item AI Insight membaca hasil terstruktur dan menyusun penjelasan atau perbandingan bagi pengguna.
+\end{enumerate}
 
 \begin{lstlisting}[style=terminalstyle]
 [Community Maps dan Menu Go]       [Data pengelola]
@@ -579,7 +407,44 @@ Arsitektur MVP menggunakan alur sederhana agar dapat dibangun dan diperiksa sela
               [Informasi dan rekomendasi pengguna]
 \end{lstlisting}
 
-AI Insight hanya menerima data hasil analisis yang dibutuhkan untuk pertanyaan pengguna. Pendekatan ini mengurangi risiko jawaban yang tidak sesuai dengan peta dan memudahkan proses validasi.
+AI Insight hanya menerima data hasil analisis yang dibutuhkan untuk pertanyaan pengguna. Pendekatan berlapis ini mengurangi risiko jawaban yang tidak sesuai dengan peta dan memudahkan proses validasi end-to-end, dari data mentah hingga rekomendasi yang dilihat pengguna.
+
+% ==================================================================
+% BAB 3 - POTENSI WEBGIS DAN MANFAAT
+% ==================================================================
+\clearpage
+\chapter{Potensi WebGIS dan Manfaat}
+
+\section{Target Pasar dan Skalabilitas}
+
+Target pengguna awal adalah komuter yang membawa motor atau mobil menuju stasiun, pengelola parkir, serta pengelola stasiun dan Dinas Perhubungan yang mengevaluasi kapasitas dan akses parkir. MVP kompetisi difokuskan pada beberapa stasiun studi kasus agar kualitas data dan estimasi dapat diuji secara nyata. Skalabilitas dirancang bertahap: Tahap 1 membangun dan menguji MVP pada stasiun studi kasus; Tahap 2 membuka integrasi data langsung dari pengelola (catatan kendaraan masuk-keluar atau keluaran sensor) begitu mereka bersedia berbagi data, sehingga status yang ditampilkan lebih mutakhir; dan Tahap 3 memperluas cakupan ke stasiun lain setelah format data dan kinerja MVP terbukti --- dengan struktur data yang sama, arsitektur ini juga terbuka direplikasi ke jenis destinasi lain di luar simpul transit pada fase berikutnya.
+
+\section{Lanskap Kompetitif dan Keunggulan}
+
+Informasi parkir yang tersedia saat ini umumnya berupa titik lokasi statis di peta umum: tidak menunjukkan kapasitas, tidak memperkirakan keterisian, dan tidak menjelaskan alasan di balik sebuah rekomendasi. CrowdPark AI menonjol karena masalah yang diangkat nyata dan dirasakan hampir semua komuter kereta, rekomendasi AI Insight-nya actionable dan langsung dapat dipakai untuk keputusan --- bukan sekadar ringkasan pasif, data strategy-nya konkret dengan tiga sumber MAPID (Community Maps, Menu Go, Survey Activities) yang saling memverifikasi dengan data pengelola, serta Skor Prioritas Parkir sebagai kerangka penilaian transparan yang membedakannya dari sekadar peta titik lokasi. Arsitektur data dan analisisnya pun dirancang dapat direplikasi ke stasiun lain, bahkan ke jenis destinasi lain, tanpa merombak sistem dari awal.
+
+\section{Manfaat}
+
+Bagi komuter, CrowdPark memberi informasi untuk memilih parkir sebelum berangkat beserta dasar rekomendasinya (status terbaru atau pola historis). Bagi pengelola, data keterisian dirangkum menjadi pola per jam dan hari yang membantu penjadwalan petugas serta evaluasi kebutuhan integrasi sistem. Bagi pemerintah, peta memberi gambaran awal lokasi, kapasitas, keterisian, dan akses pejalan kaki untuk mendukung survei lanjutan dan pembahasan kebijakan, tanpa menggantikan kajian teknis atau legal yang diperlukan. Dampak MVP diukur lewat indikator konkret: selisih estimasi terhadap observasi lapangan, persentase lokasi dengan data terverifikasi, kesesuaian rekomendasi AI dengan tabel sumber, serta waktu dan pemahaman pengguna pada uji kegunaan --- jika hasil uji menunjukkan pengurangan perjalanan mencari parkir, dampak waktu dan emisi dapat dihitung dari jarak pencarian yang benar-benar tercatat.
+
+% ==================================================================
+% BAB 4 - KELAYAKAN TEKNIS
+% ==================================================================
+\clearpage
+\chapter{Kelayakan Teknis}
+
+\section{Teknologi yang Digunakan}
+
+\begin{itemize}
+    \item \textbf{MAPID Apps:} pengumpulan dan dokumentasi data survei.
+    \item \textbf{GEO MAPID:} pengelolaan layer, atribut, serta hasil analisis spasial.
+    \item \textbf{MAPID MAPS:} peta dasar utama pada WebGIS.
+    \item \textbf{Aplikasi web:} antarmuka responsif untuk peta, filter, grafik, perbandingan, dan AI Insight.
+    \item \textbf{Basis data:} penyimpanan lokasi, waktu observasi, kapasitas, keterisian, jarak, dan metadata.
+    \item \textbf{Layanan AI:} penyusunan ringkasan serta rekomendasi dari hasil analisis terstruktur.
+\end{itemize}
+
+Pemilihan kerangka aplikasi dan penyedia model AI dilakukan pada tahap pengembangan dengan mempertimbangkan dokumentasi MAPID, kemampuan tim, biaya, dan kemudahan publikasi. Diagram integrasi end-to-end dari data mentah hingga rekomendasi pengguna disajikan pada Bab II, Bagian Integrasi Sistem End-to-End.
 
 \section{Kebutuhan Implementasi}
 
@@ -606,15 +471,18 @@ AI Insight hanya menerima data hasil analisis yang dibutuhkan untuk pertanyaan p
 
 \subsection{Infrastruktur}
 
-MVP membutuhkan basis data, layanan aplikasi web yang dapat diakses publik, dan layanan AI dengan batas penggunaan yang sesuai kebutuhan uji. Pemrosesan foto untuk deteksi kendaraan tidak diperlukan, sehingga kebutuhan komputasinya lebih ringan dibanding rancangan sebelumnya.
+MVP membutuhkan basis data, layanan aplikasi web yang dapat diakses publik, dan layanan AI dengan batas penggunaan yang sesuai kebutuhan uji. Pemrosesan foto untuk deteksi kendaraan tidak diperlukan pada MVP ini, sehingga kebutuhan komputasinya relatif ringan.
 
 \section{Risiko dan Mitigasi}
 
 \begin{table}[H]
 \centering
+\small
+\renewcommand{\arraystretch}{0.9}
+\setlength{\tabcolsep}{4pt}
 \caption{Risiko dan Mitigasi}
 \label{tab:risiko}
-\begin{tabular}{|m{5cm}|m{8.5cm}|}
+\begin{tabular}{|m{4.8cm}|m{8.8cm}|}
 \hline
 \textbf{Risiko} & \textbf{Mitigasi} \\ \hline
 Data keterisian belum cukup panjang & Gunakan estimasi sederhana, tampilkan jumlah observasi, dan nyatakan jika data belum memadai \\ \hline
@@ -625,26 +493,22 @@ Jarak udara berbeda dari rute berjalan & Gunakan jaringan jalan atau jalur pejal
 \end{tabular}
 \end{table}
 
+% ==================================================================
+% BAB 5 - KESIMPULAN
+% ==================================================================
 \clearpage
+\chapter{Kesimpulan}
+
+CrowdPark AI menawarkan WebGIS untuk membantu komuter memperkirakan kondisi parkir di sekitar stasiun sebelum tiba, dengan menggabungkan data kapasitas, sampel keterisian, waktu, dan jarak berjalan kaki. Informasi disajikan melalui peta interaktif, sedangkan AI Insight membantu pengguna memahami dan membandingkan pilihan yang tersedia tanpa pernah mengarang angka di luar data yang tercatat.
+
+Rancangan MVP sengaja dibatasi pada lokasi dan data yang dapat diverifikasi. Menu Go digunakan sebagai konteks fasilitas kuliner dan kondisi keramaian, bukan sebagai data transaksi atau mobilitas; Survey Activities digunakan untuk pengumpulan serta validasi lapangan; dan status waktu nyata hanya diberikan pada lokasi yang memiliki sumber data langsung. Metode estimasi tidak dikunci pada satu algoritma sebelum data terkumpul --- pendekatan awal menggunakan profil okupansi menurut lokasi, hari, dan jam karena hasilnya mudah diperiksa, sementara Skor Prioritas Parkir mengurutkan alternatif berdasarkan estimasi ketersediaan dan jarak.
+
+Kombinasi antara masalah yang nyata dan dirasakan banyak komuter, pendekatan data yang jujur dan dapat diverifikasi, serta AI yang actionable dan dapat diperiksa ulang menjadikan CrowdPark AI solusi yang realistis untuk dikembangkan dalam waktu kompetisi sekaligus punya jalur pertumbuhan yang jelas ke tahap berikutnya. Dengan ruang lingkup yang terukur ini, tim KURAKURANINJA meyakini bahwa produk ini layak untuk melanjutkan ke tahap pengembangan selanjutnya.
 
 % ==================================================================
-% BAB 5 - PENUTUP
+% DAFTAR PUSTAKA
 % ==================================================================
-\chapter[\tocboldsection{Penutup}]{Penutup}
-
-\section{Kesimpulan}
-
-CrowdPark AI menawarkan WebGIS untuk membantu komuter memperkirakan kondisi parkir di sekitar stasiun sebelum tiba. Solusi ini menggabungkan data kapasitas, sampel keterisian, waktu, dan jarak berjalan kaki. Informasi disajikan melalui peta interaktif, sedangkan AI Insight membantu pengguna memahami dan membandingkan pilihan yang tersedia.
-
-Rancangan MVP sengaja dibatasi pada lokasi dan data yang dapat diverifikasi. Menu Go digunakan sebagai konteks fasilitas kuliner dan kondisi keramaian saat pendataan, bukan sebagai data transaksi atau mobilitas. Survey Activities digunakan untuk pengumpulan serta validasi lapangan. Status waktu nyata hanya diberikan pada lokasi yang memiliki sumber data langsung.
-
-Metode estimasi tidak dikunci pada algoritma tertentu sebelum data terkumpul. Pendekatan awal menggunakan profil okupansi menurut lokasi, hari, dan jam karena hasilnya mudah diperiksa. Skor Prioritas Parkir mengurutkan alternatif berdasarkan estimasi ketersediaan dan jarak.
-
-Dengan ruang lingkup tersebut, tim dapat membangun produk yang sesuai ketentuan MAPID, menjelaskan alur data sampai rekomendasi, dan menguji manfaatnya secara terukur selama kompetisi.
-
 \clearpage
-\addcontentsline{toc}{chapter}{Daftar Pustaka}
-\renewcommand{\bibname}{Daftar Pustaka}
 \begin{thebibliography}{99}
 
 \bibitem{shoup_2006} Shoup, D. C. (2006). Cruising for parking. \textit{Transport Policy}, 13(6), 479--486. \url{https://doi.org/10.1016/j.tranpol.2006.05.005}
@@ -657,36 +521,43 @@ Dengan ruang lingkup tersebut, tim dapat membangun produk yang sesuai ketentuan 
 
 \end{thebibliography}
 
-\clearpage
-
 % ==================================================================
 % LAMPIRAN
 % ==================================================================
-\makeatletter
-\let\orig@addcontentsline\addcontentsline
-\def\lof@ext{lof}
-\renewcommand{\addcontentsline}[3]{%
-  \begingroup
-  \edef\@tmp@a{#1}%
-  \edef\@tmp@b{\lof@ext}%
-  \ifx\@tmp@a\@tmp@b
-  \else
-    \orig@addcontentsline{#1}{#2}{#3}%
-  \fi
-  \endgroup}
-\makeatother
+\clearpage
+\chapter*{Lampiran 1 - Assessment Tim}
 
-\chapter*{Lampiran}
-\addcontentsline{toc}{chapter}{Lampiran}
+Seluruh anggota tim:
+\begin{itemize}
+    \item Januarsyah Akbar
+    \item Muhammad Fatih Al Fawwaz
+    \item Nasauramecca Nour Haqqanshah Shodiqin
+    \item Muhammad Abel Abhinaya Riananto
+    \item Naila Zidna Ilma
+\end{itemize}
 
-\section*{Contoh Struktur Data Parkir}
-\addcontentsline{toc}{section}{Contoh Struktur Data Parkir}
+\begin{enumerate}
+    \item \textbf{Framework atau library apa yang dikuasai untuk pengembangan frontend? (misalnya Leaflet.js, Mapbox GL JS, Maplibre JS, React JS, Vue JS, Angular JS, dll.)}
+
+    Tim menguasai React JS untuk membangun antarmuka web yang responsif (peta, filter, grafik, panel perbandingan, dan AI Insight sebagaimana dijabarkan pada Bab II), serta Leaflet.js untuk mengintegrasikan basemap MAPID MAPS dan menampilkan layer titik parkir, popup detail lokasi, serta radius zone di dalam peta interaktif.
+
+    \item \textbf{Apa bahasa pemrograman dan framework backend yang pernah digunakan? (misalnya Django, Flask, Express.js, Node.js, dll.)}
+
+    Tim menguasai JavaScript/TypeScript dengan Node.js dan Express.js untuk melayani API WebGIS (data lokasi, kapasitas, dan hasil AI Insight), serta Python untuk pipeline pengolahan data dan analisis yang dijelaskan pada Bagian 2.3, seperti perhitungan rasio keterisian, estimasi waktu kedatangan, dan Skor Prioritas Parkir.
+
+    \item \textbf{Apa jenis database yang pernah digunakan untuk menyimpan data geospasial? (misalnya PostgreSQL + PostGIS, MongoDB, dll.)}
+
+    Tim menguasai PostgreSQL dengan ekstensi PostGIS untuk menyimpan data spasial (koordinat parkir dan stasiun, jaringan jalan, radius zone) beserta atribut non-spasialnya (kapasitas, keterisian, waktu observasi, dan metadata sumber) sebagaimana dibutuhkan pada lapisan basis data di Bab IV.
+\end{enumerate}
+
+\clearpage
+\chapter*{Lampiran 2 - Contoh Struktur Data Parkir}
 
 \begin{table}[H]
 \centering
 \caption{Struktur Data Parkir}
 \label{tab:struktur-data}
-\begin{tabular}{|m{4cm}|m{9.5cm}|}
+\begin{tabular}{|m{4.5cm}|m{9cm}|}
 \hline
 \textbf{Kolom} & \textbf{Isi} \\ \hline
 \texttt{parking\_id} & ID unik lokasi parkir \\ \hline
@@ -704,15 +575,11 @@ Dengan ruang lingkup tersebut, tim dapat membangun produk yang sesuai ketentuan 
 \end{tabular}
 \end{table}
 
-\section*{Contoh Penggunaan Skor Prioritas Parkir}
-\addcontentsline{toc}{section}{Contoh Penggunaan Skor Prioritas Parkir}
+\clearpage
+\chapter*{Lampiran 3 - Contoh Penggunaan Skor Prioritas Parkir}
 
 Pada pukul 07.00, Parkir A diperkirakan memiliki 20 persen kapasitas tersisa dan berjarak 100 meter dari stasiun. Parkir B diperkirakan memiliki 60 persen kapasitas tersisa dan berjarak 250 meter. Sistem menormalisasi kedua nilai, menghitung skor, lalu menjelaskan komprominya. Parkir B dapat ditempatkan lebih tinggi karena peluang mendapatkan ruang lebih besar, meskipun pengguna harus berjalan lebih jauh.
 
 Skor tidak menggantikan keputusan pengguna. Tarif, jenis kendaraan, waktu pembaruan, dan tingkat keyakinan tetap ditampilkan bersama rekomendasi.
-
-\makeatletter
-\let\addcontentsline\orig@addcontentsline
-\makeatother
 
 \end{document}
