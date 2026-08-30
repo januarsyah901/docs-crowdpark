@@ -16,6 +16,8 @@
 \usepackage{amsmath}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
 
 \geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
 \sloppy
@@ -184,14 +186,16 @@ Nasauramecca Nour Haqqanshah Shodiqin & \texttt{nasauramecca@gmail.com} & +62 82
 Muhammad Abel Abhinaya Riananto & \texttt{muhamadabelugm@gmail.com} & +62 881-3798-385 \\ \hline
 Naila Zidna Ilma & \texttt{nailazidnailma@mail.ugm.ac.id} & +62 812-3174-4766 \\ \hline
 \end{tabular} \par
-\vspace{1.5cm}
+\vspace{0.9cm}
 
 {\fontsize{11}{13}\selectfont \textbf{Asal Institusi Pendidikan:}} \par
 \vspace{0.2cm}
-{\fontsize{11}{13}\selectfont \textbf{UNIVERSITAS GADJAH MADA}} \par
-\vspace{0.2cm}
-{\fontsize{11}{13}\selectfont \textbf{Yogyakarta}} \par
-\vspace{0.2cm}
+{\fontsize{10.5}{12.5}\selectfont \textbf{UNIVERSITAS GADJAH MADA}} \par
+\vspace{0.12cm}
+{\fontsize{10.5}{12.5}\selectfont \textbf{UNIVERSITAS BINA NUSANTARA}} \par
+\vspace{0.12cm}
+{\fontsize{10.5}{12.5}\selectfont \textbf{INSTITUT TEKNOLOGI SEPULUH NOPEMBER}} \par
+\vspace{0.35cm}
 {\fontsize{11}{13}\selectfont \textbf{2026}}
 
 \end{center}
@@ -381,31 +385,70 @@ Alur sistem menghubungkan seluruh komponen di atas menjadi satu rangkaian:
     \item AI Insight membaca hasil terstruktur dan menyusun penjelasan atau perbandingan bagi pengguna.
 \end{enumerate}
 
-\begin{lstlisting}[style=terminalstyle]
-[Community Maps dan Menu Go]       [Data pengelola]
-               \                       /
-                \                     /
-                 v                   v
-             [Pembersihan dan standardisasi]
-                            ^
-                            |
-              [Survey Activities MAPID Apps]
-                            |
-                            v
-       [Analisis okupansi, waktu, jarak, dan prioritas]
-                            |
-                            v
-                    [Database dan GEO MAPID]
-                            |
-                   +--------+--------+
-                   |                 |
-                   v                 v
-          [WebGIS MAPID MAPS]   [AI Insight]
-                   |                 |
-                   +--------+--------+
-                            v
-              [Informasi dan rekomendasi pengguna]
-\end{lstlisting}
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{
+\begin{tikzpicture}[
+    node distance=0.7cm and 0.8cm,
+    font=\small,
+    box/.style={
+        rectangle,
+        rounded corners=4pt,
+        line width=0.8pt,
+        align=center,
+        inner sep=6pt
+    },
+    srcbox/.style={box, fill=gray!12, draw=gray!75!black},
+    procbox/.style={box, fill=cyan!10, draw=cyan!75!black},
+    analybox/.style={box, fill=orange!10, draw=orange!80!black},
+    databox/.style={box, fill=teal!10, draw=teal!75!black},
+    presbox/.style={box, fill=blue!8, draw=blue!75!black},
+    aibox/.style={box, fill=purple!8, draw=purple!75!black},
+    outbox/.style={box, fill=green!10, draw=green!60!black, font=\bfseries\small},
+    arrow/.style={-{Latex[length=2.5mm,width=1.5mm]}, thick, darkgray}
+]
+
+% Row 1: Data Inputs
+\node[srcbox, text width=4.8cm] (maps) {Community Maps \& Menu Go};
+\node[srcbox, text width=3.8cm, right=1.6cm of maps] (pengelola) {Data Pengelola};
+
+% Row 2: Cleaning
+\node[procbox, text width=7.2cm, below=0.8cm of $(maps)!0.5!(pengelola)$] (clean) {Pembersihan \& Standardisasi Data};
+
+% Survey input side/bottom
+\node[srcbox, text width=5.2cm, left=0.6cm of clean] (survey) {Survey Activities (MAPID Apps)};
+
+% Row 3: Analysis
+\node[analybox, text width=8.5cm, below=0.8cm of clean] (analysis) {Analisis Okupansi, Profil Waktu, Jarak \& SPP};
+
+% Row 4: DB & GEO MAPID
+\node[databox, text width=7.5cm, below=0.8cm of analysis] (geo) {Database \& GEO MAPID};
+
+% Row 5: WebGIS & AI Insight
+\node[presbox, text width=4.0cm, below left=0.8cm and -0.2cm of geo] (webgis) {WebGIS (MAPID MAPS)};
+\node[aibox, text width=4.0cm, below right=0.8cm and -0.2cm of geo] (ai) {AI Insight (Gemini API)};
+
+% Row 6: Output to User
+\node[outbox, text width=8.8cm, below=0.8cm of $(webgis)!0.5!(ai)$] (output) {Informasi \& Rekomendasi Pengguna};
+
+% Connections
+\draw[arrow] (maps.south) -- (clean.north -| maps.south);
+\draw[arrow] (pengelola.south) -- (clean.north -| pengelola.south);
+\draw[arrow] (survey.east) -- (clean.west);
+\draw[arrow] (clean.south) -- (analysis.north);
+\draw[arrow] (analysis.south) -- (geo.north);
+
+\draw[arrow] (geo.south) -- ++(0,-0.3) -| (webgis.north);
+\draw[arrow] (geo.south) -- ++(0,-0.3) -| (ai.north);
+
+\draw[arrow] (webgis.south) |- (output.west);
+\draw[arrow] (ai.south) |- (output.east);
+
+\end{tikzpicture}
+}
+\caption{Diagram Integrasi Sistem CrowdPark AI End-to-End}
+\label{fig:integrasi_sistem}
+\end{figure}
 
 AI Insight hanya menerima data hasil analisis yang dibutuhkan untuk pertanyaan pengguna. Pendekatan berlapis ini mengurangi risiko jawaban yang tidak sesuai dengan peta dan memudahkan proses validasi end-to-end, dari data mentah hingga rekomendasi yang dilihat pengguna.
 
@@ -471,7 +514,7 @@ Pemilihan kerangka aplikasi dan penyedia model AI dilakukan pada tahap pengemban
 
 \subsection{Infrastruktur}
 
-MVP membutuhkan basis data, layanan aplikasi web yang dapat diakses publik, dan layanan AI dengan batas penggunaan yang sesuai kebutuhan uji. Pemrosesan foto untuk deteksi kendaraan tidak diperlukan pada MVP ini, sehingga kebutuhan komputasinya relatif ringan.
+Infrastruktur MVP disiapkan dalam satu lingkungan VPS (\textit{Virtual Private Server}) terintegrasi yang menjalankan seluruh komponen: antarmuka web (\textit{frontend}), layanan REST API (\textit{backend}), modul analisis data dan \textit{machine learning} (Python), serta basis data spasial (PostgreSQL + PostGIS) melalui kontainerisasi Docker dan Nginx Reverse Proxy dengan enkripsi HTTPS (SSL/TLS). Layanan AI (Gemini API) dihubungkan melalui API terstruktur tanpa komputasi deteksi foto berat, sehingga beban server tetap optimal dan stabil.
 
 \section{Risiko dan Mitigasi}
 

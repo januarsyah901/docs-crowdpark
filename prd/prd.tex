@@ -1,0 +1,763 @@
+% ==================================================================
+% CrowdPark AI — Product Requirement Document (PRD)
+% Tim: KURAKURANINJA — Universitas Gadjah Mada
+% Versi: 2.0 — 22 Agustus 2026
+% ==================================================================
+
+\documentclass[a4paper,oneside,12pt]{report}
+\usepackage{graphicx}
+\usepackage{titling}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{url}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{bookmark}
+\usepackage{times}
+\renewcommand{\ttdefault}{cmtt}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\sloppy
+
+\setlist{itemsep=1pt, topsep=1.5pt, parsep=0pt, partopsep=0pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{darkblue}{rgb}{0,0,0.6}
+
+\lstdefinestyle{commonstyle}{
+    backgroundcolor=\color{backcolour},
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    basicstyle=\ttfamily\footnotesize,
+    numberstyle=\tiny\color{codegray},
+    columns=flexible,
+    postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+    breakindent=0pt,
+    breakautoindent=false
+}
+
+\lstdefinestyle{terminalstyle}{
+    backgroundcolor=\color{backcolour},
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\tiny\color{codegray},
+    keepspaces=true,
+    columns=fixed
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=black,
+    citecolor=black,
+    pdftitle={PRD - CrowdPark AI},
+    pdfpagemode=FullScreen,
+    breaklinks=true
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+\renewcommand{\bibname}{Daftar Referensi}
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\chaptername}{BAB}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thetable}{\Roman{chapter}.\arabic{table}}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{14}{16}\selectfont\bfseries\centering}
+  {\chaptername\ \thechapter}
+  {0.2em}
+  {}
+
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\fontsize{14}{16}\selectfont\bfseries\centering}
+  {}
+  {0em}
+  {}
+
+\titleformat{\section}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesection}
+  {0.5em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesubsection}
+  {0.5em}
+  {}
+
+\titleformat{name=\subsection,numberless}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {}
+  {0em}
+  {}
+
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesubsubsection}
+  {0.5em}
+  {}
+
+\titlespacing*{\chapter}{0pt}{0pt}{0.8em}
+\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{0.8em}
+\titlespacing*{\section}{0pt}{0.5em}{0.2em}
+\titlespacing*{\subsection}{0pt}{0.35em}{0.15em}
+
+\begin{document}
+
+% ==================================================================
+% HALAMAN JUDUL
+% ==================================================================
+\begin{titlingpage}
+\begin{center}
+
+\vspace*{0.2cm}
+
+{\fontsize{14}{16}\selectfont \textbf{MAPID WEBGIS COMPETITION 2026}} \par
+\vspace{0.25cm}
+{\fontsize{12}{14}\selectfont \textbf{MASS TRANSPORTATION EDITION}} \par
+\vspace{0.25cm}
+{\fontsize{12}{14}\selectfont \textbf{PRODUCT REQUIREMENT DOCUMENT (PRD)}} \par
+\vspace{0.25cm}
+{\fontsize{10.5}{12.5}\selectfont \textbf{Versi 2.1 --- 31 Agustus 2026}} \par
+\vspace{1.5cm}
+
+{\fontsize{16}{19}\selectfont \textbf{CROWDPARK AI}} \par
+\vspace{0.3cm}
+{\fontsize{12}{14}\selectfont \textbf{Predictive Parking Advisor for Mass Transit Hubs}} \par
+\vspace{0.2cm}
+{\fontsize{12}{14}\selectfont \textbf{WebGIS Pendukung Keputusan Parkir di Sekitar}} \par
+\vspace{0.2cm}
+{\fontsize{12}{14}\selectfont \textbf{Simpul Transportasi Massal}} \par
+\vspace{0.9cm}
+
+{\fontsize{11}{13}\selectfont \textbf{Disusun Oleh:}} \par
+\vspace{0.2cm}
+{\fontsize{11}{13}\selectfont \textbf{Kelompok: KURAKURANINJA}} \par
+\vspace{0.25cm}
+
+\begin{tabular}{|p{4.2cm}|p{6.4cm}|p{2.6cm}|}
+\hline
+\textbf{Nama} & \textbf{Email} & \textbf{No. WA} \\ \hline
+Januarsyah Akbar & \texttt{januarsyahakbar791@gmail.com} & +62 813-4900-3626 \\ \hline
+Muhammad Fatih Al Fawwaz & \texttt{fatihfwz87@gmail.com} & +62 813-3335-0504 \\ \hline
+Nasauramecca Nour Haqqanshah Shodiqin & \texttt{nasauramecca@gmail.com} & +62 823-3277-7948 \\ \hline
+Muhammad Abel Abhinaya Riananto & \texttt{muhamadabelugm@gmail.com} & +62 881-3798-385 \\ \hline
+Naila Zidna Ilma & \texttt{nailazidnailma@mail.ugm.ac.id} & +62 812-3174-4766 \\ \hline
+\end{tabular} \par
+\vspace{0.9cm}
+
+{\fontsize{11}{13}\selectfont \textbf{Asal Institusi Pendidikan:}} \par
+\vspace{0.2cm}
+{\fontsize{10.5}{12.5}\selectfont \textbf{UNIVERSITAS GADJAH MADA}} \par
+\vspace{0.12cm}
+{\fontsize{10.5}{12.5}\selectfont \textbf{UNIVERSITAS BINA NUSANTARA}} \par
+\vspace{0.12cm}
+{\fontsize{10.5}{12.5}\selectfont \textbf{INSTITUT TEKNOLOGI SEPULUH NOPEMBER}} \par
+\vspace{0.35cm}
+{\fontsize{11}{13}\selectfont \textbf{2026}}
+
+\end{center}
+\end{titlingpage}
+
+% ==================================================================
+% RINGKASAN EKSEKUTIF
+% ==================================================================
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\chapter*{Ringkasan Eksekutif}
+
+Komuter yang membawa kendaraan pribadi ke stasiun kereta tidak punya cara untuk mengetahui kondisi ketersediaan parkir sebelum tiba di lokasi. Informasi parkir yang tersedia saat ini bersifat statis dan tidak menunjukkan pola keterisian menurut waktu, sehingga pengguna sering \textit{cruising for parking}---berputar mencari tempat parkir yang menambah waktu tempuh dan kemacetan lokal di sekitar simpul transit.
+
+\textbf{CrowdPark AI} adalah WebGIS pendukung keputusan yang memetakan lokasi parkir di sekitar stasiun, menghitung estimasi keterisian berdasarkan profil historis (lokasi $\times$ hari $\times$ jam), menampilkan jarak berjalan kaki menuju pintu masuk stasiun, dan menyajikan \textbf{AI Insight} (didukung Gemini API) yang merangkum kondisi serta merekomendasikan pilihan parkir tanpa mengarang angka di luar data yang tercatat.
+
+Studi kasus MVP difokuskan pada dua stasiun di Yogyakarta: \textbf{Stasiun Lempuyangan} dan \textbf{Stasiun Tugu}. Dokumen ini menjadi dasar eksekusi teknis tim KURAKURANINJA untuk MAPID WebGIS Competition 2026, sekaligus roadmap produk yang dapat diperluas pasca-kompetisi.
+
+% DAFTAR ISI
+\clearpage
+\tableofcontents
+
+% ==================================================================
+% BAB 1 - USER PERSONAS DAN USER STORIES
+% ==================================================================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter{User Personas dan User Stories}
+
+\section{User Personas}
+
+Empat persona utama diidentifikasi berdasarkan kebutuhan nyata di sekitar simpul transit:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt}
+\caption{User Personas CrowdPark AI}
+\label{tab:personas}
+\begin{tabular}{|m{3.0cm}|m{5.2cm}|m{5.2cm}|}
+\hline
+\textbf{Persona} & \textbf{Deskripsi} & \textbf{Kebutuhan Utama} \\ \hline
+\textbf{Komuter (Andi, 28)} & Naik KA dari Tugu/Lempuyangan, bawa motor/mobil pribadi ke stasiun. & Tahu sebelum berangkat: parkir mana yang kemungkinan masih ada slot dan seberapa jauh jalan kakinya. \\ \hline
+\textbf{Pengelola Parkir (Bu Sri)} & Mengelola area parkir swadaya/resmi di sekitar stasiun. & Memahami pola jam sibuk untuk penjadwalan petugas; tidak mau input data ribet. \\ \hline
+\textbf{Surveyor Tim (Fatih)} & Anggota tim yang turun lapangan mencatat kapasitas \& keterisian. & Formulir survei sederhana via MAPID Apps; data cepat masuk ke sistem. \\ \hline
+\textbf{Dinas Perhubungan (Pak Bimo)} & Melihat data awal kapasitas \& keterisian untuk evaluasi kebijakan. & Halaman metodologi yang transparan soal sumber data dan keterbatasannya. \\ \hline
+\end{tabular}
+\end{table}
+
+\section{User Stories dan Epics}
+
+\subsection{Epic 1 --- Peta Parkir Interaktif}
+\begin{itemize}
+    \item Sebagai \textbf{komuter}, saya ingin melihat lokasi parkir di sekitar stasiun pilihan saya di peta, supaya saya tahu opsi apa saja yang ada.
+    \item Sebagai \textbf{komuter}, saya ingin markers parkir diwarnai sesuai level keterisian (rendah/sedang/tinggi), supaya saya bisa cepat menilai kondisi tanpa buka detail satu per satu.
+    \item Sebagai \textbf{komuter}, saya ingin klik marker untuk lihat detail (kapasitas, tarif, jarak, waktu update), supaya saya bisa ambil keputusan dengan data lengkap.
+\end{itemize}
+
+\subsection{Epic 2 --- Estimasi Berbasis Waktu Kedatangan}
+\begin{itemize}
+    \item Sebagai \textbf{komuter}, saya ingin memilih tanggal \& jam kedatangan saya, supaya sistem menampilkan estimasi keterisian yang relevan dengan waktu itu, bukan data generik.
+    \item Sebagai \textbf{komuter}, saya ingin tahu berapa banyak observasi yang mendasari estimasi, supaya saya paham tingkat keyakinannya.
+\end{itemize}
+
+\subsection{Epic 3 --- Perbandingan dan Skor Prioritas Parkir}
+\begin{itemize}
+    \item Sebagai \textbf{komuter}, saya ingin membandingkan beberapa lokasi parkir dalam satu tabel/kartu, supaya saya tidak perlu buka satu per satu.
+    \item Sebagai \textbf{komuter}, saya ingin sistem mengurutkan opsi berdasarkan Skor Prioritas Parkir (SPP), supaya rekomendasi mempertimbangkan trade-off ketersediaan vs jarak jalan kaki.
+\end{itemize}
+
+\subsection{Epic 4 --- AI Insight}
+\begin{itemize}
+    \item Sebagai \textbf{komuter}, saya ingin AI merangkum kondisi parkir di stasiun \& waktu yang saya pilih dalam bahasa natural, supaya saya tidak perlu menafsirkan angka mentah sendiri.
+    \item Sebagai \textbf{komuter}, saya ingin AI menjelaskan \textit{alasan} di balik rekomendasi (bukan cuma angka), supaya saya percaya dan bisa cek ulang ke data sumber.
+    \item Sebagai \textbf{komuter}, saya ingin AI memberi peringatan kalau data sudah lama tidak diperbarui atau belum cukup, supaya saya tidak salah kira info itu real-time.
+\end{itemize}
+
+\subsection{Epic 5 --- Manajemen Data (Tim Internal)}
+\begin{itemize}
+    \item Sebagai \textbf{surveyor}, saya ingin mencatat kapasitas \& keterisian via MAPID Apps, supaya data lapangan masuk ke sistem tanpa proses manual berlapis.
+    \item Sebagai \textbf{tim data}, saya ingin mengimpor/mengoreksi data parkir via CSV/manual entry, supaya proses tetap ringan sesuai skala kompetisi.
+\end{itemize}
+
+\subsection{Epic 6 --- Transparansi Metodologi}
+\begin{itemize}
+    \item Sebagai \textbf{pengguna mana pun}, saya ingin ada halaman metodologi yang menjelaskan sumber data, cara hitung estimasi, dan keterbatasannya, supaya saya tidak salah anggap semua data real-time.
+\end{itemize}
+
+% ==================================================================
+% BAB 2 - FUNCTIONAL REQUIREMENTS
+% ==================================================================
+\clearpage
+\chapter{Functional Requirements}
+
+\small
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|m{1.1cm}|m{10.6cm}|m{1.6cm}|}
+\caption{Functional Requirements CrowdPark AI} \label{tab:fr} \\
+\hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Prioritas} \\ \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Prioritas} \\ \hline
+\endhead
+\hline
+\endfoot
+FR-1 & Sistem menampilkan peta interaktif (Leaflet.js + basemap MAPID MAPS) dengan layer titik parkir untuk Stasiun Lempuyangan \& Tugu. & Must \\ \hline
+FR-2 & Markers parkir diberi warna berdasarkan kategori keterisian: rendah ($<$50\% $\to$ hijau), sedang (50--79\% $\to$ kuning), tinggi ($\geq$80\% $\to$ merah). Warna dipilih dengan mempertimbangkan aksesibilitas \textit{color-blind} (ditambah ikon/pola sebagai pembeda). & Must \\ \hline
+FR-3 & Popup/panel detail menampilkan: nama parkir, kapasitas total, estimasi keterisian (\%), jarak jalan kaki ke pintu stasiun, tarif, tipe parkir (resmi/swadaya), sumber data, jumlah observasi, waktu update terakhir, dan label \textit{confidence level}. & Must \\ \hline
+FR-4 & Kontrol pemilih tanggal \& jam kedatangan (\textit{time picker}) yang men-\textit{trigger} ulang kalkulasi estimasi keterisian \& SPP secara real-time tanpa reload halaman penuh. & Must \\ \hline
+FR-5 & Perhitungan Rasio Keterisian = (kendaraan terparkir / kapasitas total) $\times$ 100\%, dikelompokkan per lokasi, jenis kendaraan (motor/mobil), hari dalam seminggu, dan rentang jam. & Must \\ \hline
+FR-6 & Estimasi keterisian menggunakan median dari data historis pada kombinasi lokasi $\times$ hari $\times$ rentang jam. \textit{Confidence level}: \textbf{Rendah} ($<$3 obs.), \textbf{Sedang} (3--9 obs.), \textbf{Tinggi} ($\geq$10 obs.). Jika 0 observasi, tampilkan ``Estimasi belum tersedia''. & Must \\ \hline
+FR-7 & Perhitungan jarak berjalan kaki mengikuti jaringan jalan/jalur pejalan kaki (routing via OSRM atau Leaflet Routing Machine), bukan jarak garis lurus. & Must \\ \hline
+FR-8 & Perhitungan SPP: $\text{SPP} = 0{,}70 \times K + 0{,}30 \times J$. Bobot 70/30 karena ketersediaan slot adalah \textit{blocker} primer; jarak adalah faktor kenyamanan sekunder. Kedua komponen dinormalisasi 0--100. & Must \\ \hline
+FR-9 & Fitur perbandingan multi-lokasi: user memilih hingga 3 parkir untuk dibandingkan dalam tabel/kartu berdampingan (kapasitas, estimasi, SPP, jarak, tarif). & Should \\ \hline
+FR-10 & Panel AI Insight (Gemini API) yang menerima payload terstruktur dan menghasilkan: (1) ringkasan kondisi, (2) perbandingan antar lokasi, (3) rekomendasi beserta alasan, (4) peringatan data tidak memadai atau usang ($>$48 jam). & Must \\ \hline
+FR-11 & AI Insight \textbf{hanya} menerima output analisis terstruktur dari backend --- tidak pernah menerima data mentah (foto, CSV mentah) --- untuk mencegah halusinasi angka dan lokasi fiktif. & Must \\ \hline
+FR-12 & Halaman Metodologi yang menjelaskan: sumber data, formula SPP, metode estimasi, definisi \textit{confidence level}, dan keterbatasan data (survei periodik, bukan real-time). & Should \\ \hline
+FR-13 & Ingest data parkir melalui CSV import atau entri langsung ke database PostgreSQL (tanpa dashboard admin \& login di MVP). & Must \\ \hline
+FR-14 & Integrasi pipeline data dari Survey Activities (MAPID Apps): data yang disubmit otomatis masuk ke tabel staging tanpa entri manual berulang. Community Maps sebagai konteks POI. & Should \\ \hline
+FR-15 & Search bar dengan autocomplete untuk memilih stasiun, dan filter jenis kendaraan (motor/mobil). & Should \\ \hline
+FR-16 & Landing page/halaman overview: ringkasan status parkir kedua stasiun, statistik data terkumpul, dan CTA ke peta utama. & Should \\ \hline
+\end{longtable}
+
+% ==================================================================
+% BAB 3 - NON-FUNCTIONAL REQUIREMENTS
+% ==================================================================
+\clearpage
+\chapter{Non-Functional Requirements}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\caption{Non-Functional Requirements CrowdPark AI}
+\label{tab:nfr}
+\begin{tabular}{|m{3.0cm}|m{10.4cm}|}
+\hline
+\textbf{Kategori} & \textbf{Ketentuan} \\ \hline
+\textbf{Performa} & Waktu muat peta awal $<$ 3 detik pada koneksi 4G rata-rata (diukur via Lighthouse). Respons query estimasi \& AI Insight $<$ 3 detik setelah \textit{time picker} diubah. \\ \hline
+\textbf{Skalabilitas} & Skema database mendukung penambahan stasiun baru hanya dengan INSERT data---tanpa perubahan struktur tabel atau logika backend. \\ \hline
+\textbf{Keamanan} & API key Gemini dan \textit{credential} database disimpan di server sebagai \textit{environment variable}, tidak pernah diekspos ke client. Tidak ada data pribadi pengguna yang dikumpulkan (aplikasi read-only untuk publik). \\ \hline
+\textbf{Reliabilitas Data} & Setiap estimasi wajib disertai: (1) label \textit{confidence level}, (2) jumlah observasi, (3) waktu update terakhir. Sistem tidak boleh menampilkan label ``real-time'' jika sumbernya survei periodik. \\ \hline
+\textbf{UI/UX} & Desain minimalis, \textit{mobile-first}. Warna status keterisian mengikuti palet \textit{color-blind safe} (ditambahkan ikon/pola sebagai pembeda). \\ \hline
+\textbf{Akurasi AI} & Sebelum submission, AI Insight wajib diuji dengan minimal 20 pertanyaan. Target: $\geq$90\% jawaban konsisten dengan data sumber. \\ \hline
+\textbf{Ketersediaan} & Target uptime selama periode penjurian: 99\%. Platform hosting mendukung auto-restart jika crash. \\ \hline
+\textbf{Kompatibilitas} & Mendukung Chrome, Safari, Firefox versi terbaru---mobile \& desktop. \\ \hline
+\textbf{Deployment} & Seluruh komponen sistem (\textit{Frontend}, \textit{Backend} Node.js, \textit{Python/ML Analysis Layer}, dan PostgreSQL + PostGIS) di-deploy pada VPS (\textit{Virtual Private Server}) menggunakan Docker dan Nginx Reverse Proxy dengan enkripsi HTTPS (SSL/TLS). \textit{Environment variable} wajib untuk seluruh kunci sensitif. \\ \hline
+\end{tabular}
+\end{table}
+
+% ==================================================================
+% BAB 4 - METODOLOGI TEKNIS
+% ==================================================================
+\clearpage
+\chapter{Metodologi Teknis}
+
+\section{Estimasi Keterisian}
+
+Rasio keterisian dihitung per observasi sebagai:
+\[
+\text{Rasio Keterisian} = \frac{\text{Jumlah Kendaraan Terparkir}}{\text{Kapasitas Total}} \times 100\%
+\]
+
+Nilai tersebut dikelompokkan dalam tiga kategori: rendah ($<$50\%), sedang (50--79\%), dan tinggi ($\geq$80\%).
+
+Untuk estimasi waktu kedatangan, sistem mengambil \textbf{median} dari seluruh observasi historis pada kombinasi \texttt{parking\_lot\_id} $\times$ \texttt{hari\_dalam\_seminggu} $\times$ \texttt{rentang\_jam} (rentang jam = 1 jam). Jika tidak ada observasi pada rentang jam persis yang dipilih, sistem mencari rentang jam terdekat ($\pm$1 jam). Jika tetap tidak ada, tampilkan ``Estimasi belum tersedia''.
+
+\section{Confidence Level}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt}
+\caption{Definisi Confidence Level}
+\label{tab:confidence}
+\begin{tabular}{|m{2.8cm}|m{5.5cm}|m{4.5cm}|}
+\hline
+\textbf{Level} & \textbf{Jumlah Observasi (Hari $\times$ Jam)} & \textbf{Tampilan di UI} \\ \hline
+\textbf{Tinggi} & $\geq$ 10 observasi & Badge hijau --- ``Keyakinan Tinggi'' \\ \hline
+\textbf{Sedang} & 3--9 observasi & Badge kuning --- ``Keyakinan Sedang'' \\ \hline
+\textbf{Rendah} & $<$ 3 observasi & Badge merah --- ``Data Terbatas'' \\ \hline
+\textbf{Tidak Tersedia} & 0 observasi & Label abu --- ``Estimasi belum tersedia'' \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Skor Prioritas Parkir (SPP)}
+
+SPP digunakan untuk mengurutkan alternatif parkir pada waktu kedatangan yang dipilih pengguna:
+
+\[
+\text{SPP} = 0{,}70 \times K + 0{,}30 \times J
+\]
+
+\noindent Keterangan:
+\begin{itemize}
+    \item $K$ = Skor Kapasitas = $(1 - \text{estimasi\_keterisian\%}) \times 100$ \quad (parkir kosong = skor tinggi)
+    \item $J$ = Skor Jarak = $\left(1 - \dfrac{\text{jarak\_meter}}{\text{jarak\_maks\_dataset}}\right) \times 100$ \quad (parkir dekat = skor tinggi)
+\end{itemize}
+
+\textbf{Justifikasi bobot 70/30:} Ketersediaan slot adalah \textit{blocker} primer---parkir penuh tidak bisa digunakan sama sekali, berapa pun jaraknya. Jarak adalah faktor kenyamanan sekunder; komuter umumnya bersedia berjalan 300--500 m asalkan ada slot tersedia. Bobot dapat dikalibrasi ulang pasca-kompetisi berdasarkan \textit{feedback} pengguna nyata.
+
+\section{Routing Jarak Jalan Kaki}
+
+Jarak dihitung menggunakan \textbf{OSRM} (\textit{Open Source Routing Machine}) mode \texttt{foot} atau Leaflet Routing Machine dengan jaringan OpenStreetMap, dari koordinat centroid area parkir ke koordinat pintu masuk utama stasiun. Hasil routing divalidasi terhadap pengukuran lapangan; selisih $\leq 15\%$ dianggap valid.
+
+\section{Peran AI Insight}
+
+\textbf{Input.} AI Insight menerima payload JSON terstruktur dari lapisan backend: estimasi keterisian, waktu pembaruan, jarak, tarif, jumlah observasi, dan SPP untuk stasiun dan waktu yang dipilih. AI \textbf{tidak} menerima foto mentah maupun data survei yang belum diproses.
+
+\textbf{Proses.} AI (Gemini API) membaca hasil analisis, merangkumnya menjadi bahasa yang mudah dipahami, membandingkan beberapa lokasi, dan menyusun alasan di balik suatu rekomendasi. AI tidak mengubah angka hasil analisis.
+
+\textbf{Output.} AI menghasilkan: (1) ringkasan kondisi parkir pada stasiun dan waktu terpilih, (2) perbandingan beberapa lokasi, (3) penjelasan alasan rekomendasi, dan (4) peringatan ketika data belum cukup atau sudah terlalu lama ($>$48 jam tidak diperbarui).
+
+\section{Hasil Pemantauan dan Observasi Lapangan}
+
+Pemantauan kantong parkir di area \textbf{Stasiun Lempuyangan} menunjukkan adanya tekanan kapasitas akibat perbaikan lahan di seberang pintu masuk stasiun yang berlangsung sejak awal Agustus 2026, sehingga daya tampung kendaraan berkurang signifikan. Di sisi selatan luar stasiun, lahan sepanjang 405 meter (kapasitas maksimal $\sim$480--505 motor atau 64--67 mobil) terpantau padat pada siang hari dengan 13 mobil dan 328 motor, lalu berangsur terisi sekitar 120 motor dan 20 mobil pada sore hari. Meski arus lalu lintas tetap lancar, masih ditemukan kendaraan yang parkir melebihi batas marka, melakukan \textit{drop-off} sembarangan, hingga melawan arus.
+
+Sementara itu, kantong parkir di kawasan \textbf{Malioboro (Jalan Perwakilan \& sisi selatan DPRD DIY)} juga mencatatkan okupansi yang cukup padat dari sore hingga malam hari. Pada area kantong parkir seluas 124{,}46~m $\times$ 4~m berkapasitas $\sim$250 motor, tercatat 160 motor terparkir pada pukul 17.00 WIB dengan operasional 24 jam bertarif flat Rp5.000 serta jaminan tanggung jawab penuh dari juru parkir. Memasuki malam hari, parkir motor di selatan DPRD DIY tetap ramai namun masih menyisakan ruang, sedangkan parkir paralel mobil sepanjang bahu jalan (142 meter) terisi 13 mobil pada pukul 19.00 WIB Selasa, 25 Agustus 2026 dengan sisa \textit{space} hanya untuk 2--3 mobil.
+
+% ==================================================================
+% BAB 5 - ACCEPTANCE CRITERIA
+% ==================================================================
+\clearpage
+\chapter{Acceptance Criteria (Definition of Done)}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\caption{Acceptance Criteria CrowdPark AI}
+\label{tab:ac}
+\begin{tabular}{|m{3.2cm}|m{10.2cm}|}
+\hline
+\textbf{Fitur} & \textbf{Kriteria Selesai} \\ \hline
+\textbf{Peta Parkir} & Kedua stasiun (Lempuyangan, Tugu) menampilkan semua titik parkir yang berhasil disurvei, dengan warna status sesuai keterisian, bisa diklik untuk detail. \\ \hline
+\textbf{Estimasi Keterisian} & Sistem menghasilkan estimasi + \textit{confidence level} untuk lokasi $\geq$3 observasi; menampilkan ``Estimasi belum tersedia'' untuk $<$3 observasi. \\ \hline
+\textbf{Confidence Level} & Label \textit{confidence} terhitung otomatis dari jumlah observasi dan tampil di setiap panel detail marker. \\ \hline
+\textbf{Jarak Jalan Kaki} & Selisih jarak sistem vs lapangan $\leq$ 15\% untuk $\geq$5 titik uji. \\ \hline
+\textbf{SPP} & Perhitungan SPP terverifikasi manual untuk $\geq$5 pasang lokasi; urutan hasil sesuai formula. \\ \hline
+\textbf{Time Picker} & Mengubah jam/tanggal memperbarui estimasi, SPP, dan warna marker tanpa \textit{full page reload}. \\ \hline
+\textbf{AI Insight} & $\geq$90\% dari 20 pertanyaan uji konsisten dengan data sumber; AI menampilkan peringatan untuk data terbatas/usang. \\ \hline
+\textbf{Halaman Metodologi} & Halaman live yang menjelaskan sumber data, formula SPP, definisi \textit{confidence level}, dan keterbatasan. \\ \hline
+\textbf{Data Pipeline} & Data MAPID Apps masuk ke database tanpa entri manual berulang oleh tim developer. \\ \hline
+\textbf{Submission} & Semua fitur Must-have stabil di Chrome/Safari mobile \& desktop; siap demo sebelum 14 September 2026. \\ \hline
+\end{tabular}
+\end{table}
+
+% ==================================================================
+% BAB 6 - TIMELINE DAN MILESTONE
+% ==================================================================
+\clearpage
+\chapter{Timeline dan Milestone}
+
+Total durasi pengerjaan: \textbf{5 minggu} (10 Agustus -- 14 September 2026).
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\caption{Timeline dan Milestone CrowdPark AI}
+\label{tab:timeline}
+\begin{tabular}{|m{1.1cm}|m{2.2cm}|m{3.2cm}|m{6.9cm}|}
+\hline
+\textbf{Minggu} & \textbf{Tanggal} & \textbf{Milestone} & \textbf{Deliverable Utama} \\ \hline
+\textbf{1} & 10--16 Agt & Kickoff \& Riset & Pengumuman Top 50 (9 Agt), Kickoff tim (10 Agt), penyusunan PRD, analisis kebutuhan, pembagian peran. \\ \hline
+\textbf{2} & 17--23 Agt & Desain \& Metodologi & Perancangan arsitektur sistem, desain UI/UX WebGIS, pemodelan skema database (PostGIS), persiapan instrumen. \\ \hline
+\textbf{3} & 24--30 Agt & Data Collection & Pengumpulan data lapangan, sinkronisasi Survey Activities (MAPID Apps), validasi rute OSRM, kompilasi dataset awal. \\ \hline
+\textbf{4} & 31 Agt -- 6 Sep & Backend \& Frontend Dev & Mulai implementasi: REST API Node.js/Express, modul kalkulasi Python, WebGIS Frontend React + Leaflet (\textit{time picker}, marker, popup). \\ \hline
+\textbf{5} & 7--14 Sep & AI, QA \& Submission & Integrasi Gemini API, pengujian fungsional \& akurasi, optimasi mobile, deploy VPS (Docker/Nginx), finalisasi demo. \textbf{Deadline: 14 Sep 2026.} \\ \hline
+\end{tabular}
+\end{table}
+
+% ==================================================================
+% BAB 7 - ARSITEKTUR SISTEM
+% ==================================================================
+\clearpage
+\chapter{Arsitektur Sistem dan Alur Data}
+
+\section{Diagram Arsitektur}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}[
+    node distance=0.85cm and 0.6cm,
+    font=\small,
+    box/.style={
+        rectangle,
+        rounded corners=5pt,
+        line width=0.8pt,
+        align=center,
+        inner sep=6pt
+    },
+    clientbox/.style={box, fill=blue!7, draw=blue!75!black},
+    backendbox/.style={box, fill=cyan!8, draw=cyan!75!black},
+    pybox/.style={box, fill=orange!8, draw=orange!85!black},
+    aivalbox/.style={box, fill=purple!7, draw=purple!75!black},
+    databox/.style={box, fill=teal!8, draw=teal!75!black},
+    sourcebox/.style={box, fill=gray!10, draw=gray!75!black},
+    arrow/.style={-{Latex[length=2.5mm,width=1.5mm]}, thick, darkgray},
+    darrow/.style={{Latex[length=2mm,width=1.2mm]}-{Latex[length=2mm,width=1.2mm]}, thick, darkgray},
+    annot/.style={font=\footnotesize\itshape, text=darkgray}
+]
+
+% 1. CLIENT
+\node[clientbox, text width=13.8cm] (client) {
+    {\bfseries CLIENT (Web Browser --- React JS + Leaflet.js)}\\[2pt]
+    \footnotesize $\bullet$ Peta Interaktif (Basemap MAPID MAPS) \quad $\bullet$ Time Picker $\to$ Trigger Query\\
+    \footnotesize $\bullet$ Panel AI Insight (Display Only) \quad $\bullet$ Landing Page \& Halaman Metodologi
+};
+
+% 2. BACKEND
+\node[backendbox, text width=13.8cm, below=0.75cm of client] (backend) {
+    {\bfseries BACKEND LAYER (Node.js + Express.js REST API)}\\[2pt]
+    \footnotesize \texttt{GET /api/stations} $\to$ Lokasi \& titik parkir \quad $\bullet$ \quad \texttt{GET /api/parking/:id/estimate} $\to$ Estimasi \& SPP\\
+    \footnotesize \texttt{POST /api/ai/insight} $\to$ Request narasi AI \quad $\bullet$ \quad \texttt{POST /api/data/import} $\to$ Ingest CSV data
+};
+
+% 3. MIDDLE SERVICES
+\node[pybox, text width=6.4cm, below left=0.75cm and -6.6cm of backend] (python) {
+    {\bfseries Python Analysis Layer}\\[2pt]
+    \footnotesize $\bullet$ Kalkulasi rasio keterisian\\
+    \footnotesize $\bullet$ Estimasi median per jam \& hari\\
+    \footnotesize $\bullet$ Kalkulasi Skor Prioritas Parkir (SPP)\\
+    \footnotesize $\bullet$ Penentuan status \textit{Confidence Level}
+};
+
+\node[aivalbox, text width=6.4cm, below right=0.75cm and -6.6cm of backend] (gemini) {
+    {\bfseries Gemini API (Google AI)}\\[2pt]
+    \footnotesize $\bullet$ Input: Payload JSON terstruktur\\
+    \footnotesize $\bullet$ Output: Rekomendasi \& narasi natural\\
+    \footnotesize $\bullet$ Validasi komparasi multi-lokasi\\
+    \footnotesize \textit{\textcolor{red!80!black}{*Hanya menerima data terstruktur}}
+};
+
+% 4. DATABASE
+\node[databox, text width=13.8cm, below=3.4cm of backend] (db) {
+    {\bfseries DATABASE LAYER (PostgreSQL + PostGIS)}\\[2pt]
+    \footnotesize \texttt{stations} (Point geometry) \quad $\bullet$ \quad \texttt{parking\_lots} (Atribut, Kapasitas Motor/Mobil, Tarif)\\
+    \footnotesize \texttt{observations} (Time-series log keterisian) \quad $\bullet$ \quad \texttt{walk\_distances} (Routing OSRM)
+};
+
+% 5. DATA SOURCES
+\node[sourcebox, text width=13.8cm, below=0.65cm of db] (sources) {
+    {\bfseries DATA SOURCES \& INGESTION PIPELINE}\\[2pt]
+    \footnotesize $\bullet$ Survei Lapangan Tim (CSV / Direct Form) \quad $\bullet$ \textit{Survey Activities} (MAPID Apps $\to$ Staging)\\
+    \footnotesize $\bullet$ \textit{Community Maps} (Konteks POI Sekitar) \quad $\bullet$ Jaringan Jalan OpenStreetMap (Routing)
+};
+
+% CONNECTIONS
+\draw[darrow] (client) -- node[right, annot] {HTTPS REST API (JSON)} (backend);
+
+\draw[darrow] (backend.south -| python.north) -- (python.north);
+\draw[darrow] (backend.south -| gemini.north) -- (gemini.north);
+
+\draw[darrow] (python.south) -- (python.south |- db.north);
+\draw[arrow] (sources) -- node[right, annot] {Pipeline Ingest \& Sinkronisasi} (db);
+
+\end{tikzpicture}
+}
+\caption{Diagram Arsitektur Sistem CrowdPark AI End-to-End}
+\label{fig:arsitektur}
+\end{figure}
+
+\section{Alur Data Utama}
+
+\begin{enumerate}
+    \item \textbf{Survei lapangan} $\to$ tim input via MAPID Apps / CSV $\to$ tabel \texttt{observations}
+    \item \textbf{User buka peta} $\to$ \texttt{GET /api/stations} $\to$ backend query DB $\to$ return GeoJSON markers ke Leaflet
+    \item \textbf{User ubah time picker} $\to$ \texttt{GET /api/parking/:id/estimate} $\to$ Python hitung estimasi + SPP $\to$ update marker \& panel tanpa reload
+    \item \textbf{User klik AI Insight} $\to$ backend kumpulkan payload JSON terstruktur $\to$ POST ke Gemini API $\to$ narasi dikembalikan $\to$ tampil di panel
+\end{enumerate}
+
+\section{Deployment}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt}
+\caption{Konfigurasi Deployment CrowdPark AI}
+\label{tab:deploy}
+\begin{tabular}{|m{3.4cm}|m{4.2cm}|m{5.6cm}|}
+\hline
+\textbf{Layer} & \textbf{Platform / Lingkungan} & \textbf{Keterangan} \\ \hline
+Frontend (React JS) & VPS (Nginx Web Server) & Static production build, kompresi Gzip/Brotli, HTTP/2 \\ \hline
+Backend (Node.js) & VPS (Docker Container) & REST API server, internal network, auto-restart \\ \hline
+Python / ML Layer & VPS (Docker Container) & Pipeline analisis okupansi, median, SPP, \& \textit{confidence} \\ \hline
+Database & VPS (PostgreSQL + PostGIS) & Self-hosted instance, persistensi volume SSD, koneksi lokal cepat \\ \hline
+Reverse Proxy \& SSL & VPS (Nginx + Let's Encrypt) & Manajemen SSL/TLS (HTTPS otomatis), reverse proxy, routing port \\ \hline
+\end{tabular}
+\end{table}
+
+% ==================================================================
+% BAB 8 - RISIKO DAN MITIGASI
+% ==================================================================
+\clearpage
+\chapter{Risiko dan Mitigasi}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\caption{Risk Register CrowdPark AI}
+\label{tab:risiko}
+\begin{tabular}{|m{0.6cm}|m{3.6cm}|m{1.5cm}|m{1.8cm}|m{5.6cm}|}
+\hline
+\textbf{ID} & \textbf{Risiko} & \textbf{Dampak} & \textbf{Probabilitas} & \textbf{Mitigasi} \\ \hline
+R1 & Data survei tidak cukup --- observasi per kombinasi jam-hari $<$ 3 & Tinggi & Tinggi & Fokus survei di jam sibuk (06--09, 16--19); jadwal survei ulang $\geq$3 titik waktu; tampilkan \textit{confidence} jujur di UI \\ \hline
+R2 & Akurasi estimasi rendah --- data historis terbatas $\to$ \textit{underfitting} & Sedang & Sedang & Pakai median (robust terhadap outlier); tampilkan \textit{confidence level} jujur; jangan \textit{overclaim} akurasi \\ \hline
+R3 & AI Insight halusinasi --- Gemini mengarang angka/lokasi yang tidak ada di data & Tinggi & Sedang & FR-11 wajib dipenuhi; \textit{system prompt} ketat; uji 20 pertanyaan sebelum rilis \\ \hline
+R4 & Ketergantungan platform MAPID --- limitasi teknis baru diketahui tengah \textit{development} & Sedang & Sedang & Kenali \textit{constraint} platform di Minggu 1; siapkan \textit{fallback} OSM tiles \\ \hline
+R5 & Pengelola parkir swadaya menolak survei & Rendah & Sedang & Pendekatan informal; jelaskan bahwa data untuk promosi visibilitas mereka, bukan penertiban \\ \hline
+R6 & Data berubah cepat --- parkir buka/tutup sewaktu-waktu & Sedang & Tinggi & Tandai data dengan ``terakhir diverifikasi [tanggal]''; peringatan jika data $>$48 jam tidak diperbarui \\ \hline
+R7 & Waktu tidak cukup untuk fitur Should-have & Sedang & Sedang & Prioritaskan Must-have di Minggu 1--4; Should-have hanya dikerjakan di Minggu 5 jika Must-have sudah stabil \\ \hline
+R8 & Downtime saat penjurian & Tinggi & Rendah & Platform dengan auto-restart; \textit{load test} sebelum submission; video demo sebagai \textit{backup} \\ \hline
+\end{tabular}
+\end{table}
+
+% ==================================================================
+% BAB 9 - OUT OF SCOPE
+% ==================================================================
+\clearpage
+\chapter{Out of Scope (MVP Kompetisi)}
+
+Berikut adalah fitur yang secara eksplisit \textbf{tidak} dikerjakan pada MVP kompetisi ini:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt}
+\caption{Daftar Out of Scope MVP}
+\label{tab:oos}
+\begin{tabular}{|m{7.5cm}|m{5.8cm}|}
+\hline
+\textbf{Fitur / Kapabilitas} & \textbf{Rencana} \\ \hline
+Dashboard admin dengan sistem login/role management & Tahap 2 roadmap produk \\ \hline
+Integrasi data real-time dari sensor/CCTV pengelola & Tahap 2 \\ \hline
+Computer vision untuk deteksi kendaraan dari foto & Tahap 2 \\ \hline
+Ekspansi ke stasiun selain Lempuyangan \& Tugu & Tahap 3 \\ \hline
+Sistem pembayaran atau reservasi slot parkir & Tidak direncanakan \\ \hline
+Aplikasi mobile native & Tidak direncanakan (web responsif cukup) \\ \hline
+Notifikasi push / real-time alert ke pengguna & Tidak direncanakan \\ \hline
+Personalisasi / preferensi per akun pengguna & Tidak direncanakan \\ \hline
+Natural language query input dari pengguna ke AI & Tidak direncanakan \\ \hline
+\end{tabular}
+\end{table}
+
+% ==================================================================
+% LAMPIRAN 1 - STACK TEKNOLOGI DAN SUMBER DATA
+% ==================================================================
+\clearpage
+\chapter*{Lampiran 1 --- Stack Teknologi dan Sumber Data}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt}
+\caption{Stack Teknologi CrowdPark AI}
+\label{tab:stack}
+\begin{tabular}{|m{3.2cm}|m{4.0cm}|m{6.2cm}|}
+\hline
+\textbf{Layer} & \textbf{Teknologi} & \textbf{Keterangan} \\ \hline
+Frontend & React JS + Leaflet.js & Basemap: MAPID MAPS tiles \\ \hline
+Backend API & Node.js + Express.js & REST API, proxy ke Gemini \& Python layer \\ \hline
+Analisis Data / ML & Python (pandas, numpy, scikit-learn) & Kalkulasi estimasi median, SPP, \textit{confidence level}, clustering \\ \hline
+Database & PostgreSQL + PostGIS & Spatial query untuk routing \& proximity \\ \hline
+AI Layer & Gemini API (Google) & Hanya menerima payload JSON terstruktur \\ \hline
+Routing & OSRM / Leaflet Routing Machine & Mode \texttt{foot}, network OpenStreetMap \\ \hline
+Deployment & Dedicated VPS + Docker & Unified VPS host (FE, BE, Python/ML, PostGIS), SSL/HTTPS \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt}
+\caption{Sumber Data CrowdPark AI}
+\label{tab:datasources}
+\begin{tabular}{|m{4.2cm}|m{2.5cm}|m{6.6cm}|}
+\hline
+\textbf{Sumber} & \textbf{Tipe} & \textbf{Kegunaan di MVP} \\ \hline
+Survei Lapangan Tim & Data primer & Kapasitas, keterisian snapshot, kondisi fisik \\ \hline
+Survey Activities (MAPID Apps) & Data primer & Pipeline observasi lapangan ke database \\ \hline
+Community Maps (MAPID) & Data sekunder & Konteks POI sekitar stasiun \\ \hline
+Menu Go (MAPID) & Data sekunder & Konteks aktivitas ekonomi kawasan (\textit{akan didiskusikan lebih lanjut}) \\ \hline
+OpenStreetMap & Data terbuka & Jaringan jalan untuk routing jarak kaki \\ \hline
+\end{tabular}
+\end{table}
+
+% ==================================================================
+% LAMPIRAN 2 - STRUKTUR DATABASE
+% ==================================================================
+\clearpage
+\chapter*{Lampiran 2 --- Struktur Database (Ringkasan)}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt}
+\caption{Struktur Tabel Database PostgreSQL + PostGIS}
+\label{tab:dbschema}
+\begin{tabular}{|m{3.5cm}|m{9.8cm}|}
+\hline
+\textbf{Tabel} & \textbf{Kolom Utama} \\ \hline
+\texttt{stations} & \texttt{id}, \texttt{nama}, \texttt{kota}, \texttt{geom POINT} \\ \hline
+\texttt{parking\_lots} & \texttt{id}, \texttt{station\_id}, \texttt{nama}, \texttt{tipe}, \texttt{kapasitas\_motor}, \texttt{kapasitas\_mobil}, \texttt{tarif\_motor}, \texttt{tarif\_mobil}, \texttt{jam\_operasional}, \texttt{geom POINT} \\ \hline
+\texttt{observations} & \texttt{id}, \texttt{lot\_id}, \texttt{observed\_at TIMESTAMPTZ}, \texttt{jumlah\_motor}, \texttt{jumlah\_mobil}, \texttt{sumber TEXT}, \texttt{catatan TEXT} \\ \hline
+\texttt{walk\_distances} & \texttt{id}, \texttt{lot\_id}, \texttt{station\_id}, \texttt{jarak\_meter}, \texttt{metode}, \texttt{dihitung\_at} \\ \hline
+\end{tabular}
+\end{table}
+
+Tabel \texttt{observations} bersifat \textit{append-only}---setiap survei lapangan menambahkan baris baru tanpa mengubah data lama, sehingga riwayat historis tetap utuh untuk keperluan estimasi median.
+
+% ==================================================================
+% LAMPIRAN 3 - CONTOH PERHITUNGAN SPP
+% ==================================================================
+\clearpage
+\chapter*{Lampiran 3 --- Contoh Perhitungan SPP}
+
+Pada pukul 07.00 Senin pagi, sistem memiliki data sebagai berikut (jarak maks dataset = 250 m):
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt}
+\caption{Contoh Perhitungan SPP untuk 2 Lokasi}
+\label{tab:spp-example}
+\begin{tabular}{|m{2.5cm}|m{2.8cm}|m{2.5cm}|m{2.0cm}|m{2.0cm}|m{1.5cm}|}
+\hline
+\textbf{Parkir} & \textbf{Est. Keterisian} & \textbf{Jarak} & \textbf{Skor $K$} & \textbf{Skor $J$} & \textbf{SPP} \\ \hline
+Parkir A & 80\% & 100 m & 20 & 60 & 32,0 \\ \hline
+Parkir B & 40\% & 250 m & 60 & 0 & 42,0 \\ \hline
+\end{tabular}
+\end{table}
+
+Sistem merekomendasikan \textbf{Parkir B} (SPP = 42,0) karena peluang mendapat slot jauh lebih besar, meskipun pengguna harus berjalan lebih jauh. Tarif, jenis kendaraan, waktu pembaruan, dan \textit{confidence level} tetap ditampilkan bersama rekomendasi agar pengguna dapat mempertimbangkan sendiri.
+
+\bigskip
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{0.3cm}
+
+\noindent\textit{Dokumen ini disusun sebagai dasar eksekusi teknis dan referensi evaluasi untuk tim developer KURAKURANINJA, merujuk pada proposal ide ``CrowdPark AI'' untuk MAPID WebGIS Competition 2026. Versi 2.0 --- diperbarui 22 Agustus 2026.}
+
+\end{document}

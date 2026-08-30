@@ -1,0 +1,26 @@
+\contentsline {chapter}{\numberline {I}User Personas dan User Stories}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}User Personas}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}User Stories dan Epics}{1}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Epic 1 --- Peta Parkir Interaktif}{1}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Epic 2 --- Estimasi Berbasis Waktu Kedatangan}{1}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Epic 3 --- Perbandingan dan Skor Prioritas Parkir}{1}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.4}Epic 4 --- AI Insight}{1}{subsection.1.2.4}%
+\contentsline {subsection}{\numberline {1.2.5}Epic 5 --- Manajemen Data (Tim Internal)}{2}{subsection.1.2.5}%
+\contentsline {subsection}{\numberline {1.2.6}Epic 6 --- Transparansi Metodologi}{2}{subsection.1.2.6}%
+\contentsline {chapter}{\numberline {II}Functional Requirements}{3}{chapter.2}%
+\contentsline {chapter}{\numberline {III}Non-Functional Requirements}{5}{chapter.3}%
+\contentsline {chapter}{\numberline {IV}Metodologi Teknis}{6}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Estimasi Keterisian}{6}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Confidence Level}{6}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Skor Prioritas Parkir (SPP)}{6}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Routing Jarak Jalan Kaki}{6}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Peran AI Insight}{7}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Hasil Pemantauan dan Observasi Lapangan}{7}{section.4.6}%
+\contentsline {chapter}{\numberline {V}Acceptance Criteria (Definition of Done)}{8}{chapter.5}%
+\contentsline {chapter}{\numberline {VI}Timeline dan Milestone}{9}{chapter.6}%
+\contentsline {chapter}{\numberline {VII}Arsitektur Sistem dan Alur Data}{10}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Diagram Arsitektur}{10}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Alur Data Utama}{10}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Deployment}{11}{section.7.3}%
+\contentsline {chapter}{\numberline {VIII}Risiko dan Mitigasi}{12}{chapter.8}%
+\contentsline {chapter}{\numberline {IX}Out of Scope (MVP Kompetisi)}{13}{chapter.9}%

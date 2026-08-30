@@ -18,8 +18,9 @@
 | Naila Zidna Ilma | `nailazidnailma@mail.ugm.ac.id` | +62 812-3174-4766 |
 
 **Asal Institusi Pendidikan:**  
-**UNIVERSITAS GADJAH MADA**  
-**Yogyakarta**  
+- **UNIVERSITAS GADJAH MADA**  
+- **UNIVERSITAS BINA NUSANTARA**  
+- **INSTITUT TEKNOLOGI SEPULUH NOPEMBER**  
 **2026**
 
 ---
@@ -171,30 +172,17 @@ Alur sistem menghubungkan seluruh komponen di atas menjadi satu rangkaian:
 6. WebGIS menampilkan peta, filter, grafik, waktu pembaruan, dan pilihan parkir.
 7. AI Insight membaca hasil terstruktur dan menyusun penjelasan atau perbandingan bagi pengguna.
 
-```text
-[Community Maps dan Menu Go]       [Data pengelola]
-               \                       /
-                \                     /
-                 v                   v
-             [Pembersihan dan standardisasi]
-                            ^
-                            |
-              [Survey Activities MAPID Apps]
-                            |
-                            v
-       [Analisis okupansi, waktu, jarak, dan prioritas]
-                            |
-                            v
-                    [Database dan GEO MAPID]
-                            |
-                   +--------+--------+
-                   |                 |
-                   v                 v
-          [WebGIS MAPID MAPS]   [AI Insight]
-                   |                 |
-                   +--------+--------+
-                            v
-              [Informasi dan rekomendasi pengguna]
+```mermaid
+graph TD
+    M[Community Maps & Menu Go] --> C[Pembersihan & Standardisasi]
+    P[Data Pengelola] --> C
+    S[Survey Activities MAPID Apps] --> C
+    C --> A[Analisis Okupansi, Profil Waktu, Jarak & SPP]
+    A --> DB[(Database & GEO MAPID)]
+    DB --> W[WebGIS MAPID MAPS]
+    DB --> AI[AI Insight Gemini API]
+    W --> OUT[Informasi & Rekomendasi Pengguna]
+    AI --> OUT
 ```
 
 AI Insight hanya menerima data hasil analisis yang dibutuhkan untuk pertanyaan pengguna. Pendekatan berlapis ini mengurangi risiko jawaban yang tidak sesuai dengan peta dan memudahkan proses validasi end-to-end, dari data mentah hingga rekomendasi yang dilihat pengguna.
@@ -251,7 +239,7 @@ Pemilihan kerangka aplikasi dan penyedia model AI dilakukan pada tahap pengemban
 
 ### 4.2.3 Infrastruktur
 
-MVP membutuhkan basis data, layanan aplikasi web yang dapat diakses publik, dan layanan AI dengan batas penggunaan yang sesuai kebutuhan uji. Pemrosesan foto untuk deteksi kendaraan tidak diperlukan pada MVP ini, sehingga kebutuhan komputasinya relatif ringan.
+Infrastruktur MVP disiapkan dalam satu lingkungan VPS (*Virtual Private Server*) terintegrasi yang menjalankan seluruh komponen: antarmuka web (*frontend* React JS), layanan REST API (*backend* Node.js/Express), modul analisis data dan *machine learning* (Python), serta basis data spasial (PostgreSQL + PostGIS) melalui kontainerisasi Docker dan Nginx Reverse Proxy dengan enkripsi HTTPS (SSL/TLS). Layanan AI (Gemini API) dihubungkan melalui API terstruktur tanpa komputasi deteksi foto berat, sehingga beban server tetap optimal dan stabil.
 
 ## 4.3 Risiko dan Mitigasi
 
