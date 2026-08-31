@@ -9,6 +9,10 @@ Dokumentasi proyek **CrowdPark AI** (*Predictive Parking Advisor for Mass Transi
   - `proposal.tex`: Source code LaTeX proposal (15 halaman, standar A4, Times New Roman, struktur resmi Bab I-V + Lampiran).
   - `proposal.pdf`: Dokumen PDF proposal hasil kompilasi LaTeX (`pdflatex`).
   - `proposal.md`: Versi markdown dari dokumen proposal.
+- `prd/`: Product Requirement Document (PRD) versi 2.1:
+  - `prd.tex`: Source code LaTeX PRD.
+  - `prd.pdf`: Dokumen PDF PRD hasil kompilasi LaTeX (`pdflatex`).
+  - `prd.md`: Versi markdown dari dokumen PRD.
 
 ## Anggota Tim KURAKURANINJA
 
@@ -18,12 +22,14 @@ Dokumentasi proyek **CrowdPark AI** (*Predictive Parking Advisor for Mass Transi
 4. Muhammad Abel Abhinaya Riananto (`muhamadabelugm@gmail.com`)
 5. Naila Zidna Ilma (`nailazidnailma@mail.ugm.ac.id`)
 
-## Cara Build Proposal PDF
+## Cara Build Dokumen PDF
 
-Untuk melakukan kompilasi berkas LaTeX proposal:
+Untuk melakukan kompilasi berkas LaTeX:
 
 ```bash
-cd docs/porposal
-pdflatex -interaction=nonstopmode proposal.tex
-pdflatex -interaction=nonstopmode proposal.tex
+# Build Proposal
+cd porposal && pdflatex -interaction=nonstopmode proposal.tex
+
+# Build PRD
+cd prd && pdflatex -interaction=nonstopmode prd.tex
 ```

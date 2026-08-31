@@ -314,142 +314,17 @@ observations (id, lot_id, observed_at TIMESTAMPTZ,
 walk_distances (id, lot_id, station_id, jarak_meter, metode, dihitung_at)
 ```
 
----
+### Contoh Perhitungan SPP
 
-*Dokumen ini disusun sebagai dasar eksekusi teknis dan referensi evaluasi untuk tim developer KURAKURANINJA, merujuk pada proposal ide "CrowdPark AI" untuk MAPID WebGIS Competition 2026. Versi 2.0 — diperbarui 22 Agustus 2026.*
+Pada pukul 07.00 Senin pagi, sistem memiliki data sebagai berikut (jarak maks dataset = 250 m):
 
----
+| Parkir | Est. Keterisian | Jarak | Skor $K$ | Skor $J$ | SPP |
+|---|---|---|---|---|---|
+| **Parkir A** | 80% | 100 m | 20 | 60 | **32,0** |
+| **Parkir B** | 40% | 250 m | 60 | 0 | **42,0** |
 
-## 1. Executive Summary
-
-**Masalah:** Komuter yang membawa kendaraan pribadi ke stasiun kereta tidak punya cara untuk mengetahui kondisi ketersediaan parkir sebelum tiba di lokasi. Informasi parkir yang ada saat ini bersifat statis (titik lokasi di peta umum) dan tidak menunjukkan pola keterisian menurut waktu, sehingga pengguna sering *cruising for parking* — berputar mencari tempat parkir yang menambah waktu tempuh dan kemacetan lokal di sekitar simpul transit.
-
-**Solusi:** CrowdPark AI adalah WebGIS pendukung keputusan yang memetakan lokasi parkir di sekitar stasiun, menghitung estimasi keterisian berdasarkan profil historis (lokasi × hari × jam), menampilkan jarak berjalan kaki menuju pintu masuk stasiun, dan menyajikan **AI Insight** (didukung Gemini API) yang merangkum kondisi serta merekomendasikan pilihan parkir tanpa mengarang angka di luar data yang tercatat.
-
-**Objektif MVP:**
-- Memvalidasi alur data → analisis → visualisasi → AI Insight end-to-end pada 2 stasiun studi kasus nyata.
-- Membuktikan estimasi keterisian dan Skor Prioritas Parkir (SPP) cukup akurat & bisa diperiksa ulang pengguna.
-- Menjadi dasar yang bisa diperluas ke stasiun lain pasca-kompetisi (jalur produk real, bukan cuma demo sekali pakai).
-
-**Lokasi Studi Kasus MVP:**
-1. Stasiun Lempuyangan, Yogyakarta
-2. Stasiun Tugu (Yogyakarta), Yogyakarta
+Sistem merekomendasikan **Parkir B** (SPP = 42,0) karena peluang mendapat slot jauh lebih besar, meskipun pengguna harus berjalan lebih jauh. Tarif, jenis kendaraan, waktu pembaruan, dan *confidence level* tetap ditampilkan bersama rekomendasi agar pengguna dapat mempertimbangkan sendiri.
 
 ---
 
-## 2. User Personas
-
-| Persona | Deskripsi | Kebutuhan Utama |
-|---|---|---|
-| **Komuter (Andi, 28)** | Naik KA komuter/jarak jauh dari Tugu/Lempuyangan, bawa motor/mobil pribadi ke stasiun. | Tahu sebelum berangkat: parkir mana yang kemungkinan masih ada slot saat dia tiba, dan seberapa jauh jalan kakinya. |
-| **Pengelola Parkir (Bu Sri)** | Mengelola area parkir swadaya/resmi di sekitar stasiun. | Memahami pola jam sibuk untuk penjadwalan petugas; tidak mau input data ribet. |
-| **Surveyor Tim (Fatih)** | Anggota tim yang turun lapangan mencatat kapasitas & keterisian. | Formulir survei sederhana via MAPID Apps, data cepat masuk ke sistem. |
-| **Dinas Perhubungan (Pak Bimo)** | Melihat data awal kapasitas & keterisian untuk evaluasi kebijakan. | Halaman metodologi yang transparan soal sumber data dan keterbatasannya. |
-
----
-
-## 3. User Stories & Epics
-
-### Epic 1 — Peta Parkir Interaktif
-- Sebagai **komuter**, saya ingin melihat lokasi parkir di sekitar stasiun pilihan saya di peta, supaya saya tahu opsi apa saja yang ada.
-- Sebagai **komuter**, saya ingin markers parkir diwarnai sesuai level keterisian (rendah/sedang/tinggi), supaya saya bisa cepat menilai kondisi tanpa buka detail satu-satu.
-- Sebagai **komuter**, saya ingin klik marker untuk lihat detail (kapasitas, tarif, jarak, waktu update), supaya saya bisa ambil keputusan dengan data lengkap.
-
-### Epic 2 — Estimasi Berbasis Waktu Kedatangan
-- Sebagai **komuter**, saya ingin memilih tanggal & jam kedatangan saya, supaya sistem menampilkan estimasi keterisian yang relevan dengan waktu itu, bukan data generik.
-- Sebagai **komuter**, saya ingin tahu berapa banyak observasi yang mendasari estimasi tersebut, supaya saya paham tingkat keyakinannya.
-
-### Epic 3 — Perbandingan & Skor Prioritas Parkir
-- Sebagai **komuter**, saya ingin membandingkan beberapa lokasi parkir dalam satu tabel/kartu, supaya saya tidak perlu buka satu-satu.
-- Sebagai **komuter**, saya ingin sistem mengurutkan opsi berdasarkan Skor Prioritas Parkir (SPP = 0.70×Kapasitas + 0.30×Jarak), supaya rekomendasi mempertimbangkan trade-off ketersediaan vs jarak jalan kaki.
-
-### Epic 4 — AI Insight
-- Sebagai **komuter**, saya ingin AI merangkum kondisi parkir di stasiun & waktu yang saya pilih dalam bahasa natural, supaya saya tidak perlu menafsirkan angka mentah sendiri.
-- Sebagai **komuter**, saya ingin AI menjelaskan *alasan* di balik rekomendasi (bukan cuma angka), supaya saya percaya dan bisa cek ulang ke data sumber.
-- Sebagai **komuter**, saya ingin AI memberi peringatan kalau data sudah lama tidak diperbarui atau belum cukup, supaya saya tidak salah kira info itu real-time.
-
-### Epic 5 — Manajemen Data (Tim Internal)
-- Sebagai **surveyor**, saya ingin mencatat kapasitas & keterisian via MAPID Apps (Survey Activities), supaya data lapangan masuk ke sistem tanpa proses manual berlapis.
-- Sebagai **tim data**, saya ingin mengimpor/mengoreksi data parkir langsung ke database (via CSV/manual entry — bukan dashboard admin di MVP ini), supaya proses tetap ringan sesuai skala kompetisi.
-
-### Epic 6 — Transparansi Metodologi
-- Sebagai **pengguna mana pun**, saya ingin ada halaman metodologi yang menjelaskan sumber data, cara hitung estimasi, dan keterbatasannya, supaya saya tidak salah anggap semua data real-time.
-
----
-
-## 4. Functional Requirements
-
-| ID | Requirement | Prioritas |
-|---|---|---|
-| FR-1 | Sistem menampilkan peta interaktif (Leaflet.js + basemap MAPID MAPS) dengan layer titik parkir untuk Stasiun Lempuyangan & Tugu. | Must |
-| FR-2 | Markers parkir diberi warna berdasarkan kategori keterisian: rendah (<50%), sedang (50–79%), tinggi (≥80%). | Must |
-| FR-3 | Popup/panel detail lokasi menampilkan: nama parkir, kapasitas, estimasi keterisian, jarak jalan kaki ke pintu stasiun, tarif, sumber data, jumlah observasi, waktu update terakhir. | Must |
-| FR-4 | Kontrol pemilih tanggal & jam kedatangan yang men-trigger ulang estimasi keterisian & SPP. | Must |
-| FR-5 | Perhitungan Rasio Keterisian = (kendaraan terparkir / kapasitas total) × 100%, dikelompokkan per lokasi, jenis kendaraan, hari, jam. | Must |
-| FR-6 | Estimasi waktu kedatangan menggunakan median/rata-rata bergerak dari data historis pada lokasi & rentang jam yang sama; menampilkan tingkat keyakinan sederhana. Jika data tidak cukup, tampilkan "estimasi belum tersedia". | Must |
-| FR-7 | Perhitungan jarak berjalan kaki mengikuti jaringan jalan/jalur pejalan kaki (routing), bukan jarak garis lurus. | Must |
-| FR-8 | Perhitungan Skor Prioritas Parkir (SPP = 0.70×K + 0.30×J) untuk mengurutkan alternatif parkir pada waktu yang dipilih. | Must |
-| FR-9 | Fitur perbandingan multi-lokasi dalam bentuk tabel/kartu berdampingan. | Should |
-| FR-10 | Panel AI Insight (Gemini API) yang menerima output terstruktur (estimasi, jarak, tarif, SPP, waktu update) dan menghasilkan: (1) ringkasan kondisi, (2) perbandingan lokasi, (3) alasan rekomendasi, (4) peringatan data tidak memadai/usang. | Must |
-| FR-11 | AI Insight tidak menerima data mentah (foto, survei belum diproses) — hanya hasil analisis terstruktur, untuk mencegah halusinasi angka. | Must |
-| FR-12 | Halaman metodologi yang menjelaskan sumber data, cara pengolahan, dan keterbatasan. | Should |
-| FR-13 | Ingest data parkir manual melalui CSV import / entri langsung ke database (tanpa dashboard admin & login di MVP ini). | Must |
-| FR-14 | Integrasi data dari Survey Activities (MAPID Apps) dan opsional Community Maps sebagai konteks pendukung. | Should |
-| FR-15 | Pencarian stasiun & filter jenis kendaraan (motor/mobil) pada peta. | Should |
-
----
-
-## 5. Non-Functional Requirements
-
-| Kategori | Ketentuan |
-|---|---|
-| **Performa** | Waktu muat peta awal < 3 detik pada koneksi 4G rata-rata; respons query estimasi < 2 detik. |
-| **Skalabilitas** | Skema data & arsitektur harus mendukung penambahan stasiun baru tanpa perombakan struktur (Tahap 2–3 roadmap pasca-kompetisi). |
-| **Keamanan** | Koneksi API Gemini menggunakan API key tersimpan di server/environment variable, tidak pernah diekspos ke client. Tidak ada data pribadi pengguna komuter yang dikumpulkan (aplikasi read-only untuk publik). |
-| **Reliabilitas Data** | Setiap estimasi wajib menampilkan waktu update & jumlah observasi — sistem tidak boleh menyatakan data sebagai real-time jika sumbernya survei periodik. |
-| **UI/UX** | Desain minimalis, mobile-first (mayoritas komuter akses via HP), warna status keterisian harus jelas dibedakan (color-blind friendly). |
-| **Akurasi AI** | AI Insight wajib divalidasi lewat pertanyaan uji terhadap tabel sumber sebelum rilis — tidak boleh mengarang lokasi/kapasitas yang tidak ada di data. |
-| **Ketersediaan** | Aplikasi web dapat diakses publik selama periode penjurian kompetisi (target uptime kompetisi: 99%). |
-| **Kompatibilitas Browser** | Mendukung Chrome, Safari, Firefox versi terbaru (mobile & desktop). |
-
----
-
-## 6. Acceptance Criteria (Definition of Done)
-
-| Fitur | Kriteria Selesai |
-|---|---|
-| Peta Parkir | Kedua stasiun (Lempuyangan, Tugu) menampilkan minimal seluruh titik parkir yang berhasil disurvei tim, dengan warna status yang sesuai kategori keterisian. |
-| Estimasi Keterisian | Untuk setiap lokasi dengan ≥3 observasi pada kombinasi hari-jam yang sama, sistem menghasilkan estimasi + confidence level; untuk data <3 observasi, sistem menyatakan "belum cukup data". |
-| Jarak Jalan Kaki | Selisih jarak hasil sistem vs pengukuran manual di lapangan ≤ 15%. |
-| SPP | Perhitungan SPP terverifikasi manual untuk minimal 5 pasang lokasi contoh, hasil urutan sesuai formula. |
-| AI Insight | Minimal 90% dari 20 pertanyaan uji menghasilkan jawaban yang cocok dengan tabel sumber (tidak mengarang angka/lokasi). |
-| Metodologi | Halaman metodologi live dan menjelaskan seluruh sumber data yang dipakai di MVP. |
-| Data Pipeline | Data dari Survey Activities berhasil masuk ke database dan tervisualisasi di peta tanpa proses manual entry berulang. |
-| Submission | Seluruh fitur Must-have berjalan stabil dan siap didemokan sebelum deadline September 2026. |
-
----
-
-## 7. Out of Scope (MVP Kompetisi)
-
-- Dashboard admin dengan sistem login/role management untuk pengelola parkir (ditunda ke Tahap 2 roadmap produk).
-- Integrasi data real-time langsung dari sensor/CCTV pengelola parkir (baru masuk saat pengelola bersedia berbagi akses — Tahap 2).
-- Deteksi kendaraan otomatis dari foto/video (computer vision) — tidak dibutuhkan karena data berasal dari survei manual & input pengelola.
-- Ekspansi ke stasiun selain Lempuyangan & Tugu (masuk Tahap 3: perluasan cakupan setelah MVP terbukti).
-- Sistem pembayaran/reservasi slot parkir.
-- Aplikasi mobile native (MVP berbasis web responsif saja).
-- Notifikasi push/real-time alert ke pengguna.
-- Personalisasi/preferensi tersimpan per pengguna (tidak ada akun pengguna komuter di MVP).
-
----
-
-## Lampiran — Referensi Teknis (dari Tim)
-
-- **Frontend:** React JS + Leaflet.js (basemap MAPID MAPS)
-- **Backend:** Node.js + Express.js (API WebGIS), Python (pipeline analisis: rasio keterisian, estimasi, SPP)
-- **Database:** PostgreSQL + PostGIS
-- **AI Layer:** Gemini API — menerima hanya output terstruktur dari lapisan analisis, tidak pernah data mentah.
-- **Sumber Data:** Data pengelola, Survey Activities (MAPID Apps), Community Maps (konteks), Menu Go (konteks fasilitas sekitar, bukan data keterisian).
-
----
-
-*Dokumen ini disusun sebagai dasar eksekusi teknis untuk tim developer KURAKURANINJA, merujuk pada proposal ide "CrowdPark AI" untuk MAPID WebGIS Competition 2026.*
+*Dokumen ini disusun sebagai dasar eksekusi teknis dan referensi evaluasi untuk tim developer KURAKURANINJA, merujuk pada proposal ide "CrowdPark AI" untuk MAPID WebGIS Competition 2026. Versi 2.1 — diperbarui 31 Agustus 2026.*
