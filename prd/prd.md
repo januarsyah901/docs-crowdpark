@@ -4,7 +4,11 @@
 **Tim:** KURAKURANINJA — Universitas Gadjah Mada, Universitas Bina Nusantara, Institut Teknologi Sepuluh Nopember
 **Kompetisi:** MAPID WebGIS Competition 2026 — Mass Transportation Edition
 **Target Deadline Submission:** 14 September 2026
-**Versi Dokumen:** 2.1 (Update Observasi Lapangan & Timeline 5 Minggu — 31 Agustus 2026)
+**Versi Dokumen:** 3.0 (Update Arsitektur Serverless Supabase + SvelteKit — 12 September 2026)
+
+---
+
+> **Update v3.0 (12 Sep 2026):** Arsitektur diubah menjadi fully serverless berbasis Supabase. Frontend diimplementasikan menggunakan SvelteKit (bukan React JS). Backend Express.js digantikan Supabase Auth dan Edge Functions (Deno). Database di-host di Supabase cloud (ap-southeast-1). Deploy frontend via CapRover.
 
 ---
 
@@ -100,7 +104,7 @@
 | **Akurasi AI** | Sebelum submission, AI Insight wajib diuji dengan minimal 20 pertanyaan terhadap data sumber. Target: ≥90% jawaban konsisten dengan data — tidak mengarang lokasi, angka, atau kapasitas yang tidak ada. |
 | **Ketersediaan** | Aplikasi dapat diakses publik selama periode penjurian. Target uptime: 99%. Platform hosting mendukung auto-restart jika crash. |
 | **Kompatibilitas Browser** | Mendukung Chrome, Safari, Firefox versi terbaru — mobile & desktop. |
-| **Deployment** | Seluruh komponen sistem (Frontend React JS, Backend Node.js, Pipeline Analisis Data / ML Python, dan PostgreSQL + PostGIS) di-deploy pada VPS (Virtual Private Server) mandiri menggunakan Docker dan Nginx Reverse Proxy dengan HTTPS (SSL/TLS). |
+| **Deployment** | Frontend SvelteKit di-deploy via **CapRover** (Dockerfile multi-stage + `captain-definition`). Supabase mengelola database, auth, dan Edge Functions di cloud region `ap-southeast-1`. ML service Python FastAPI di-deploy terpisah. |
 
 ---
 
@@ -178,70 +182,70 @@ Total durasi: **5 minggu** (10 Agustus – 14 September 2026)
 
 ## 9. Arsitektur Sistem & Alur Data
 
+> **Update v3.0:** Arsitektur telah bermigrasi penuh ke serverless. Diagram dan tabel di bawah ini mencerminkan implementasi aktual (12 Sep 2026), bukan rencana awal.
+
 ### Diagram Arsitektur
 
 ```mermaid
 graph TD
-    subgraph Client["CLIENT (Web Browser — React JS + Leaflet.js)"]
-        C1["Peta Interaktif (Basemap MAPID MAPS)"]
+    subgraph Client["CLIENT (Web Browser — SvelteKit + Leaflet.js)"]
+        C1["Peta Interaktif (Leaflet.js via npm)"]
         C2["Time Picker & Filter Kontrol"]
         C3["Panel AI Insight (Display Only)"]
-        C4["Landing Page & Halaman Metodologi"]
+        C4["Auth Screens (Login, Register, OTP)"]
     end
 
-    subgraph Backend["BACKEND LAYER (Node.js + Express.js REST API)"]
-        B1["GET /api/stations — Daftar stasiun & titik parkir"]
-        B2["GET /api/parking/:id/estimate — Estimasi & SPP"]
-        B3["POST /api/ai/insight — Request narasi AI"]
-        B4["POST /api/data/import — CSV Data Pipeline"]
+    subgraph SupabaseLayer["SUPABASE (Serverless Backend — ap-southeast-1)"]
+        SA["Supabase Auth\nsignIn / signUp / signOut / verifyOtp"]
+        EF1["Edge Function: parking-estimate\n• Input: lot_id, day, hour, vehicle\n• Query: parking_lots_geo view\n• Panggil ML Service\n• Output: ParkingSpot object"]
+        EF2["Edge Function: ai-insight\n• Input: lot_ids, day, hour, vehicle\n• Parallel ML calls\n• Panggil Gemini API\n• Output: { narasi, lots }"]
+        DB[("Supabase PostgreSQL + PostGIS\nstations, parking_lots, observations\nwalk_distances, user_saved_spots\nuser_vehicles, parking_lots_geo view")]
     end
 
-    subgraph Analytics["ANALYTICS & AI SERVICES"]
-        direction LR
-        PY["Python Analysis Layer<br/>• Rasio Keterisian<br/>• Estimasi Median Jam/Hari<br/>• Skor Prioritas Parkir (SPP)<br/>• Label Confidence Level"]
-        AI["Gemini API (Google AI)<br/>• Input: Payload JSON Terstruktur<br/>• Output: Narasi Rekomendasi<br/>• ⚠️ Tidak menerima raw data/foto"]
+    subgraph MLService["ML SERVICE (Python FastAPI — Terpisah)"]
+        ML["FastAPI\n• Hitung estimasi keterisian\n• Hitung SPP\n• Label confidence level"]
     end
 
-    subgraph Database["DATABASE LAYER (PostgreSQL + PostGIS)"]
-        D1[("stations (Point Geometry)")]
-        D2[("parking_lots (Atribut, Kapasitas, Tarif)")]
-        D3[("observations (Time-series Log Keterisian)")]
-        D4[("walk_distances (Cache Routing OSRM)")]
+    subgraph ExternalAI["EXTERNAL AI"]
+        Gemini["Gemini API (Google AI)\n• Input: Payload JSON Terstruktur\n• Output: Narasi Rekomendasi\n• Tidak menerima raw data/foto"]
     end
 
     subgraph Sources["DATA SOURCES & INGESTION"]
-        S1["Survei Lapangan Tim (CSV / Direct Form)"]
-        S2["Survey Activities (MAPID Apps → Staging)"]
-        S3["Community Maps (Konteks POI Sekitar)"]
-        S4["OpenStreetMap Road Network (Routing)"]
+        S1["Survei Lapangan Tim (Direct DB Insert)"]
+        S2["Survey Activities (MAPID Apps)"]
+        S3["OpenStreetMap Road Network (Routing)"]
     end
 
-    Client <==>|"HTTPS REST API (JSON)"| Backend
-    Backend <==> PY
-    Backend <==>|"JSON Payload / Prompt"| AI
-    PY <==>|"SQL Query / Result"| Database
-    Backend <==> Database
-    Sources ==>|"Pipeline Ingest & Sync"| Database
+    Client <===>|"Supabase SDK (supabase-js)"| SA
+    Client <===>|"Supabase SDK — invoke Edge Function"| EF1
+    Client <===>|"Supabase SDK — invoke Edge Function"| EF2
+    EF1 <===>|"SQL Query / RLS"| DB
+    EF2 <===>|"SQL Query / RLS"| DB
+    EF1 <===>|"HTTP (ML_SERVICE_URL secret)"| ML
+    EF2 <===>|"HTTP (ML_SERVICE_URL secret)"| ML
+    EF2 <===>|"JSON Payload / Prompt"| Gemini
+    Sources ==>|"Direct Insert / Sync"| DB
 ```
 
 ### Alur Data Utama
 
-1. **Survei lapangan** → tim input via MAPID Apps / CSV → tabel `observations`
-2. **User buka peta** → `GET /api/stations` → backend query DB → return GeoJSON markers ke Leaflet
-3. **User ubah time picker** → `GET /api/parking/:id/estimate?day=Senin&hour=08` → Python hitung estimasi + SPP → update marker & panel tanpa reload
-4. **User klik AI Insight** → backend kumpulkan payload JSON terstruktur → POST ke Gemini API → narasi dikembalikan → tampil di panel
+1. **Survei lapangan** → tim insert langsung ke tabel `observations` di Supabase (via Supabase dashboard atau script)
+2. **User buka peta** → Supabase SDK query tabel `parking_lots` dengan RLS → return data GeoJSON ke Leaflet
+3. **User ubah time picker** → invoke Edge Function `parking-estimate` dengan parameter `lot_id, day, hour, vehicle` → Edge Function query `parking_lots_geo`, panggil ML service, kembalikan estimasi + SPP → update marker dan panel tanpa reload halaman
+4. **User klik AI Insight** → invoke Edge Function `ai-insight` dengan parameter `lot_ids, day, hour, vehicle` → Edge Function query semua lot, panggil ML service secara paralel, kirim payload terstruktur ke Gemini API → narasi dikembalikan → tampil di panel
 
 ### Deployment
 
 | Layer | Platform / Lingkungan | Keterangan |
 |---|---|---|
-| **Frontend (React JS)** | VPS (Nginx Web Server) | Static build, kompresi Gzip/Brotli, HTTP/2 |
-| **Backend (Node.js + Express)** | VPS (Docker Container) | REST API server, internal network, auto-restart |
-| **Machine Learning / Python Layer** | VPS (Docker Container) | Pipeline analisis okupansi, median, SPP, \& confidence level |
-| **Database (PostgreSQL + PostGIS)** | VPS (Dedicated PostgreSQL Container) | Self-hosted PostGIS, volume persistensi SSD, latensi rendah |
-| **Reverse Proxy & Security** | VPS (Nginx + Let's Encrypt) | SSL/TLS (HTTPS otomatis), reverse proxy, routing port |
+| **Frontend (SvelteKit)** | CapRover | Dockerfile multi-stage (Node build + runtime), `captain-definition` untuk CapRover deployment |
+| **Auth** | Supabase Auth (cloud) | Managed service, region `ap-southeast-1`, tidak ada server auth mandiri |
+| **Edge Functions** | Supabase Edge Functions (cloud) | Deno runtime, `parking-estimate` + `ai-insight`, region `ap-southeast-1` |
+| **Database (PostgreSQL + PostGIS)** | Supabase PostgreSQL (cloud) | Managed PostGIS, RLS aktif di semua tabel, project ID `cdmhqekvljkozvifgkxr` |
+| **ML Service (Python FastAPI)** | Server terpisah | Dipanggil dari Edge Functions via environment secret `ML_SERVICE_URL` |
 
 ---
+
 
 ## 10. Risiko & Mitigasi
 
@@ -278,13 +282,14 @@ graph TD
 
 | Layer | Teknologi | Keterangan |
 |---|---|---|
-| **Frontend** | React JS + Leaflet.js | Basemap: MAPID MAPS tiles |
-| **Backend API** | Node.js + Express.js | REST API, proxy ke Gemini & Python layer |
-| **Analisis Data / ML** | Python (pandas, numpy, scikit-learn) | Kalkulasi estimasi, SPP, confidence level, clustering pola |
-| **Database** | PostgreSQL + PostGIS | Spatial query untuk routing & proximity |
-| **AI Layer** | Gemini API (Google) | Hanya menerima payload JSON terstruktur |
-| **Routing** | OSRM / Leaflet Routing Machine | Mode `foot`, network OpenStreetMap |
-| **Deployment** | Dedicated VPS + Docker | Unified VPS host (FE, BE, Python/ML, PostGIS), SSL/HTTPS |
+| **Frontend** | SvelteKit + Svelte 5 + Tailwind CSS v4 + Leaflet.js | shadcn-svelte sebagai komponen UI; `@sveltejs/adapter-node` |
+| **Auth** | Supabase Auth | signIn, signUp, signOut, verifyOtp; tidak ada server auth mandiri |
+| **Backend API** | Supabase Edge Functions (Deno) | `parking-estimate` dan `ai-insight`, region `ap-southeast-1` |
+| **Analisis Data / ML** | Python FastAPI | Kalkulasi estimasi keterisian, SPP, confidence level; service terpisah |
+| **Database** | Supabase PostgreSQL + PostGIS | Cloud managed, RLS di semua tabel, view `parking_lots_geo` |
+| **AI Layer** | Gemini API (Google) | Dipanggil dari dalam Edge Function `ai-insight`; hanya menerima payload JSON terstruktur |
+| **Routing** | OSRM / Leaflet Routing Machine | Mode `foot`, network OpenStreetMap; hasil di-cache di tabel `walk_distances` |
+| **Deployment** | CapRover + Supabase cloud | Frontend via CapRover (Dockerfile), backend/DB/auth via Supabase managed |
 
 ### Sumber Data
 
@@ -327,4 +332,4 @@ Sistem merekomendasikan **Parkir B** (SPP = 42,0) karena peluang mendapat slot j
 
 ---
 
-*Dokumen ini disusun sebagai dasar eksekusi teknis dan referensi evaluasi untuk tim developer KURAKURANINJA, merujuk pada proposal ide "CrowdPark AI" untuk MAPID WebGIS Competition 2026. Versi 2.1 — diperbarui 31 Agustus 2026.*
+*Dokumen ini disusun sebagai dasar eksekusi teknis dan referensi evaluasi untuk tim developer KURAKURANINJA, merujuk pada proposal ide "CrowdPark AI" untuk MAPID WebGIS Competition 2026. Versi 3.0 — diperbarui 12 September 2026 (migrasi arsitektur serverless Supabase + SvelteKit).*

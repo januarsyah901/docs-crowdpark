@@ -459,19 +459,21 @@ Output spasial ini dirancang agar langsung bisa digunakan dalam pengambilan kepu
 
 Mengingat waktu development 7 minggu (7 Agustus – 14 September 2026) dan kapasitas tim, MVP difokuskan pada **satu jenis destinasi sebagai studi kasus utama (stasiun KRL Jabodetabek)**, dengan arsitektur yang tetap generik agar bisa diperluas ke jenis destinasi lain (venue event, tempat wisata, dsb) di fase berikutnya.
 
+> **Catatan Update v3.0 (12 Sep 2026):** Status di bawah ini diperbarui untuk mencerminkan implementasi aktual dengan stack SvelteKit + Supabase (bukan rencana awal React + Express + VPS).
+
 ### Yang PASTI Bisa Dikerjakan (MVP)
-- ✅ Survei 3–5 destinasi aktif di Jabodetabek — contoh: stasiun KRL Bekasi, Bogor, Depok, Tanah Abang, Manggarai
-- ✅ Database 15–30 kantong parkir terdata dengan kapasitas + foto
-- ✅ WebGIS interaktif dengan peta MAPID MAPS
-- ✅ Real-time capacity display (manual update via admin panel)
-- ✅ PZFS scoring untuk semua parkir terdata
-- ✅ AI Predictive Panel di interface (time-series forecasting sederhana)
-- ✅ Rekomendasi alternatif otomatis dari AI
-- ✅ Capacity trend chart per parkir/destinasi
-- ✅ Layer toggle: Parkir resmi, swadaya, lahan potensial
-- ✅ Simulator skenario (jam/tanggal kedatangan → prediksi parkir)
-- ✅ Analytics dashboard (admin view)
+- ✅ Survei 2 stasiun di Yogyakarta: Stasiun Tugu dan Stasiun Lempuyangan *(cakupan disesuaikan dari rencana awal 3–5 stasiun Jabodetabek)*
+- ✅ Database parkir terdata dengan kapasitas: tabel `parking_lots`, `stations`, `observations`, `walk_distances` di Supabase
+- ✅ WebGIS interaktif menggunakan Leaflet.js (via npm package) di dalam SvelteKit
+- ✅ Estimasi keterisian berbasis data historis observasi
+- ✅ AI Insight panel (Gemini API via Edge Function `ai-insight`) yang menghasilkan narasi rekomendasi
+- ✅ Rekomendasi alternatif otomatis dari AI dengan pengurutan SPP
 - ✅ Responsive desktop + mobile
+- ✅ Auth pengguna: Login, Register, OTP Verification (Supabase Auth)
+- ✅ Fitur saved spots per pengguna (`user_saved_spots`)
+- ✅ Fitur kendaraan per pengguna (`user_vehicles`)
+- ✅ Deploy frontend via CapRover (Dockerfile multi-stage)
+- ✅ Edge Functions aktif di Supabase: `parking-estimate`, `ai-insight`
 
 ### Yang MUNGKIN Dikerjakan (Jika Waktu Memungkinkan)
 - ⭐ Computer Vision sederhana untuk estimasi kapasitas dari foto
@@ -486,6 +488,7 @@ Mengingat waktu development 7 minggu (7 Agustus – 14 September 2026) dan kapas
 - ❌ Coverage seluruh Indonesia atau seluruh Jabodetabek
 - ❌ Native mobile app (web responsif sudah cukup)
 - ❌ Multi-language (Bahasa Indonesia saja)
+- ❌ Admin dashboard manual update capacity (digantikan alur survei + Supabase direct ingest)
 
 ---
 
@@ -519,6 +522,95 @@ Mengingat waktu development 7 minggu (7 Agustus – 14 September 2026) dan kapas
 
 ---
 
+## 15. Implementasi Aktual
+
+> Seksi ini ditambahkan pada **12 September 2026** untuk mendokumentasikan kondisi implementasi nyata di akhir periode kompetisi, dibandingkan dengan rencana awal di dokumen konsep ini.
+
+### 15.1 Perbandingan Arsitektur: Rencana vs Aktual
+
+| Komponen | Rencana Awal (Dokumen Konsep) | Implementasi Aktual |
+|---|---|---|
+| **Frontend** | React JS + Leaflet.js | **SvelteKit** + Svelte 5 Runes + Leaflet.js via npm |
+| **UI Library** | Tidak dispesifikasi | **shadcn-svelte** + Tailwind CSS v4 |
+| **Backend API** | Node.js + Express.js REST API | **Supabase Edge Functions** (Deno runtime) — tidak ada Express |
+| **Auth** | Tidak ada (MVP tanpa login) | **Supabase Auth**: signIn, signUp, signOut, verifyOtp (OTP via email) |
+| **Database Host** | PostgreSQL + PostGIS di VPS mandiri | **Supabase PostgreSQL + PostGIS** (cloud, `ap-southeast-1`) |
+| **ML/Analisis** | Python layer dipanggil dari Express | **Python FastAPI** terpisah, dipanggil dari Edge Functions via `ML_SERVICE_URL` |
+| **Deployment** | VPS + Docker + Nginx | **CapRover** (Dockerfile multi-stage + `captain-definition`) |
+
+### 15.2 Stack Teknologi Aktual
+
+**Frontend:**
+- SvelteKit dengan `@sveltejs/adapter-node`
+- Svelte 5 menggunakan Runes: `$state`, `$derived`, `$effect`
+- Tailwind CSS v4
+- shadcn-svelte sebagai komponen UI
+- Leaflet.js via package npm untuk peta interaktif
+- `@supabase/ssr` untuk Supabase client di SvelteKit
+
+**Backend (Serverless):**
+- Supabase Auth untuk seluruh alur autentikasi
+- Dua Supabase Edge Functions (Deno), di-deploy ke region `ap-southeast-1`:
+  - `parking-estimate`: menerima `lot_id, day, hour, vehicle`, query view `parking_lots_geo`, panggil ML service, kembalikan objek `ParkingSpot`
+  - `ai-insight`: menerima `lot_ids, day, hour, vehicle`, query data lot-lot parkir secara paralel, panggil ML service, panggil Gemini API untuk narasi, urutkan hasil berdasarkan SPP, kembalikan `{ narasi, lots }`
+- Semua API call dilakukan melalui Supabase SDK langsung dari browser — tidak ada server HTTP terpisah
+
+**ML Service:**
+- Python FastAPI, berjalan sebagai service terpisah
+- Dipanggil dari Edge Functions via environment secret `ML_SERVICE_URL`
+
+### 15.3 Skema Database Aktual (Supabase)
+
+Database aktif di project Supabase `cdmhqekvljkozvifgkxr` (region `ap-southeast-1`). Tabel dan view yang ada:
+
+| Nama | Tipe | Keterangan |
+|---|---|---|
+| `stations` | Tabel | Data titik stasiun transit (PostGIS GEOGRAPHY) |
+| `parking_lots` | Tabel | Data kantong parkir dengan geometry, kapasitas, tarif |
+| `observations` | Tabel | Log observasi keterisian berbasis waktu (append-only) |
+| `walk_distances` | Tabel | Cache jarak berjalan kaki pra-komputasi |
+| `user_saved_spots` | Tabel | Spot parkir yang disimpan per pengguna (terhubung ke `auth.users`) |
+| `user_vehicles` | Tabel | Kendaraan terdaftar per pengguna |
+| `parking_lots_geo` | View | Join `parking_lots` + `walk_distances`, mengekspos kolom `lat` dan `lng` sebagai float dari geography |
+
+Row Level Security (RLS) diberlakukan pada semua tabel. Data seed awal mencakup: Stasiun Yogyakarta (Tugu) dan Parkir Timur Lempuyangan.
+
+### 15.4 Alur Auth yang Diimplementasikan
+
+Tiga layar auth telah dibuat:
+- **LoginScreen.svelte**: form email + password, terhubung ke `supabase.auth.signInWithPassword`
+- **RegisterScreen.svelte**: form registrasi, terhubung ke `supabase.auth.signUp`
+- **OtpScreen.svelte**: verifikasi OTP via email, terhubung ke `supabase.auth.verifyOtp`
+
+Seluruh state auth dikelola melalui Supabase SDK, tidak ada sesi server manual.
+
+### 15.5 Layer API Frontend
+
+Satu file `api.ts` mengekspor semua fungsi untuk:
+- Auth (signIn, signUp, signOut, verifyOtp)
+- Data parkir (query lot, estimasi keterisian via Edge Function)
+- AI Insight (panggil Edge Function `ai-insight`)
+- Saved spots (CRUD via Supabase SDK)
+- Vehicles (CRUD via Supabase SDK)
+
+Tidak ada panggilan HTTP langsung ke backend server manapun dari frontend — semua melalui supabase-js.
+
+### 15.6 Fitur yang Tidak Terealisasi di MVP Ini
+
+Dibandingkan rencana awal di dokumen konsep, beberapa fitur tidak diimplementasikan di MVP kompetisi ini:
+
+- PZFS Scoring otomatis (implementasi parsial, tidak live di UI)
+- Simulator skenario dengan timeline slider visual
+- Analytics dashboard (admin view)
+- Layer toggle untuk parkir liar dan lahan potensial
+- Computer Vision untuk estimasi kapasitas dari foto
+- Capacity trend chart per parkir
+
+Ketidaktersediaan fitur-fitur ini disebabkan perubahan arsitektur yang terjadi di tengah periode development dan prioritas untuk memastikan alur data inti (estimasi + AI Insight) berjalan stabil sebelum deadline.
+
+---
+
 *Concept Document — CrowdPark AI: Predictive Parking Advisor for High-Demand Destinations*
 *MAPID WebGIS Competition 2026 | Mass Transportation Edition*
 *Dokumen ini adalah panduan konsep internal tim untuk pengembangan produk dan proposal submission.*
+*Terakhir diperbarui: 12 September 2026 (v3.0 — Implementasi Aktual)*
