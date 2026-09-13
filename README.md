@@ -2,7 +2,10 @@
 
 Dokumentasi proyek **CrowdPark AI** (*Predictive Parking Advisor for Mass Transit Hubs*) untuk **MAPID WebGIS Competition 2026 - Mass Transportation Edition** oleh Tim **KURAKURANINJA** (Universitas Gadjah Mada).
 
-> **Update v3.0 — 12 September 2026:** Arsitektur proyek telah bermigrasi penuh ke stack serverless. Frontend diimplementasikan menggunakan SvelteKit (bukan React JS). Backend Express.js digantikan sepenuhnya oleh Supabase Auth dan Supabase Edge Functions (runtime Deno). Database di-host di Supabase cloud region ap-southeast-1. Frontend di-deploy via CapRover menggunakan Dockerfile multi-stage.
+> **Update v3.0 (12 September 2026):** Arsitektur proyek telah bermigrasi penuh ke stack serverless. Frontend diimplementasikan menggunakan SvelteKit (bukan React JS). Backend Express.js digantikan sepenuhnya oleh Supabase Auth dan Supabase Edge Functions (runtime Deno). Database di-host di Supabase cloud region ap-southeast-1. Frontend di-deploy via CapRover menggunakan Dockerfile multi-stage.
+
+> [!NOTE]
+> **Catatan Penggunaan Data:** Seluruh data observasi keterisian, volume kendaraan, dan estimasi waktu saat ini menggunakan data dummy (data sintetis). Keterbatasan durasi kompetisi dan keterbatasan sumber daya manusia (SDM) untuk survei lapangan berskala penuh menjadi alasan utama penggunaan data simulasi ini. Sistem tetap memvalidasi alur end-to-end mulai dari basis data spasial, kalkulasi skor prioritas, hingga narasi rekomendasi AI.
 
 ## Arsitektur Aktual (v3.0)
 
